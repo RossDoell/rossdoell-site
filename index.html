@@ -72,6 +72,15 @@
   }
   /* phones and tablets only: desktop browsers have no bars to hide behind */
   @media (pointer:coarse){ .hero-pin{ --bleed-top:12vh; --bleed-bottom:20vh; } }
+  /* phones and tablets: the photo starts under the solid orange header and
+     only runs on past the bottom, behind Safari's floating toolbar */
+  @media (max-width:900px){
+    .hero-pin{
+      top:120px;
+      height:calc(100vh - 120px + 20vh + env(safe-area-inset-bottom, 0px));
+      height:calc(100lvh - 120px + 20vh + env(safe-area-inset-bottom, 0px));
+    }
+  }
   /* sized and positioned by the script below so the lake's waterline sits
      mid-screen whenever the window's shape allows it, and the CN Tower stays
      about 31% across at any width */
@@ -264,7 +273,8 @@
     // on touch screens the box is taller than the screen, which zooms the
     // photo in by itself; a touch more lets the waterline ride up nearer the
     // middle while the CN Tower's tip stays in view
-    var zoom = window.matchMedia && matchMedia('(pointer:coarse)').matches ? 1.06 : 1;
+    var underHeader = window.matchMedia && matchMedia('(max-width:900px)').matches;
+    var zoom = underHeader ? 1.14 : (window.matchMedia && matchMedia('(pointer:coarse)').matches ? 1.06 : 1);
     var s = Math.max(W / IW, H / IH) * zoom;
     var w = IW * s, h = IH * s;
     var x = Math.min(0, Math.max(W - w, W * 0.31 - TOWER_X * w));
@@ -272,7 +282,11 @@
     // that's actually visible, measured in the box's own coordinates
     var boxTop = box.getBoundingClientRect().top;      // negative
     var visH = window.innerHeight || H;
-    var y = Math.min(0, Math.max(H - h, -boxTop + visH * 0.5 - WATER_Y * h));
+    // middle of the visible part of the box: the whole screen, or (on
+    // phones) the part below the orange header
+    var visTop = Math.max(0, boxTop);
+    var target = (visTop + visH) / 2 - boxTop;
+    var y = Math.min(0, Math.max(H - h, target - WATER_Y * h));
     img.style.objectFit = 'fill';
     img.style.width = w + 'px'; img.style.height = h + 'px';
     img.style.left = x + 'px'; img.style.top = y + 'px';
