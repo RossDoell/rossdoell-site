@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Ross + Doell | Toronto Product Design &amp; Manufacturing</title>
+<meta name="description" content="Ross + Doell has designed physical products in Toronto since 2001, and now manages their manufacturing too, from sketch to shipping container.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://rossdoell.com/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ross + Doell">
+<meta property="og:title" content="About Ross + Doell | Toronto Product Design &amp; Manufacturing">
+<meta property="og:description" content="Ross + Doell has designed physical products in Toronto since 2001, and now manages their manufacturing too, from sketch to shipping container.">
+<meta property="og:url" content="https://rossdoell.com/about.html">
+<meta property="og:image" content="https://rossdoell.com/images/shared/og-image.jpg">
+<meta property="og:image:alt" content="Toronto skyline with the words Design it here. Build it there.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* About: the mark and founding year on the left, the story on the right,
+     the pair centred in the space between header and footer */
+  .about{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.35fr); align-items:center;
+    gap:clamp(3rem, 7vw, 8rem); padding-block:calc(120px + clamp(2rem, 8vh, 6rem)) clamp(4rem, 12vh, 9rem);
+    min-height:calc(100svh - 7rem); width:100%; }
+  .about-mark{ display:grid; justify-items:center; gap:clamp(.35rem, .47vw, .6rem); }
+  .about-mark svg{ display:block; width:clamp(9rem, 17vw, 17rem); height:auto; }
+  .about-mark path{ fill:var(--red); }
+  .about-est{ margin:0; font-size:clamp(.8rem, .7rem + .3vw, 1rem); font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--red); }
+  .about-text{ display:grid; gap:1.3rem; max-width:44rem; }
+  .about-text h1{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .about-text{ --fs:clamp(1.075rem, .9rem + .4vw, 1.25rem); }
+  .about-text p{ font-size:var(--fs); line-height:1.7; color:var(--text-60); text-wrap:pretty; }
+  .about-text a{ color:var(--red); text-decoration:none; }
+  .about-text a:hover{ text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  @media (max-width:860px){
+    .about{ grid-template-columns:1fr; align-items:start; gap:1.25rem; min-height:0;
+      padding-block:calc(120px + 1.5rem) clamp(4rem, 10vh, 6rem); }
+    .about-mark{ justify-items:start; }
+    .about-mark svg{ display:none; } /* the header mark is right above it */
+    /* phones: one centred column, heading, then the year, then the story */
+    .about{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:0; }
+    .about-mark, .about-text{ display:contents; }
+    .about-text h1{ position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal;
+      order:-1; margin:0; font-size:clamp(2.2rem, 1.4rem + 3vw, 3rem); font-weight:600; letter-spacing:-0.02em; line-height:1.05; color:var(--text-60); }
+    .about-est{ margin:.9rem 0 2rem; }
+    .about-text p{ max-width:36rem; }
+    .about-text p + p{ margin-top:1.3rem; }
+  }
+  /* desktop: one fixed screen. Header and footer stay put and the page never
+     scrolls. Windows too short to hold the story scroll normally instead */
+  @media (min-width:1280px) and (min-height:700px){
+    /* keep the scrollbar track every other page has (empty here), so the
+       header, text and footer sit at exactly the same place site-wide */
+    html{ height:100%; overflow-y:scroll; }
+    body{ height:100svh; min-height:0; overflow:hidden; }
+    .about{ flex:1 1 auto; min-height:0; overflow-y:auto; align-content:safe center;
+      grid-template-columns:minmax(0, 1fr) minmax(0, 1.8fr); column-gap:clamp(3rem, 6vw, 7rem);
+      padding-block:calc(120px + clamp(.75rem, 2.5vh, 2.5rem)) clamp(.75rem, 2.5vh, 2.5rem); }
+    .about-mark{ align-self:center; }
+    .about-text{ gap:min(1.3rem, 1.9vh); max-width:46rem; }
+    /* type follows the window height too, so the story always fits one screen */
+    .about-text{ --fs:max(15px, min(clamp(1rem, .9rem + .3vw, 1.2rem), 2.3vh)); }
+    .about-text p{ line-height:1.6; }
+  }
+  /* shorter laptop screens: a touch tighter so everything still fits */
+  @media (min-width:1280px) and (min-height:700px) and (max-height:780px){
+    .about-text p{ line-height:1.5; }
+  }
+</style>
+<script type="application/ld+json" data-site-ld>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://rossdoell.com/#org",
+   "name": "Ross + Doell",
+   "legalName": "Ross + Doell Inc.",
+   "alternateName": "Ross and Doell",
+   "url": "https://rossdoell.com/",
+   "logo": "https://rossdoell.com/images/shared/logo.png",
+   "image": "https://rossdoell.com/images/shared/og-image.jpg",
+   "description": "Toronto product design and manufacturing company, founded in 2001. Clients hire it for design, for manufacturing through its vetted network of partners across Canada and China, for both together, or for DFM review of a working design that it then takes into production.",
+   "foundingDate": "2001",
+   "foundingLocation": {
+    "@type": "Place",
+    "name": "Toronto, Ontario, Canada"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Toronto",
+    "addressRegion": "ON",
+    "addressCountry": "CA"
+   },
+   "areaServed": [
+    "CA",
+    "US"
+   ],
+   "makesOffer": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Design",
+      "description": "We take an idea to a design that&#8217;s ready to build."
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Manufacturing",
+      "description": "We source, build and ship a design you already have."
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Design + manufacturing",
+      "description": "One team, from sketch to shipping container."
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "DFM for working designs",
+      "description": "We review your design for manufacturing, fix what would cost you at tooling and take it into production."
+     }
+    }
+   ],
+   "knowsAbout": [
+    "Industrial design",
+    "Product design",
+    "Design for manufacturing",
+    "Prototyping",
+    "Injection moulding",
+    "CNC machining",
+    "3D printing",
+    "Sheet metal fabrication",
+    "Wire harnesses and cable assemblies",
+    "Manufacturing management",
+    "Supplier vetting",
+    "Quality control"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://rossdoell.com/#website",
+   "name": "Ross + Doell",
+   "url": "https://rossdoell.com/",
+   "publisher": {
+    "@id": "https://rossdoell.com/#org"
+   },
+   "inLanguage": "en-CA"
+  },
+  {
+   "@type": "AboutPage",
+   "@id": "https://rossdoell.com/about.html#page",
+   "url": "https://rossdoell.com/about.html",
+   "name": "About Ross + Doell | Toronto Product Design & Manufacturing",
+   "description": "Ross + Doell has designed physical products in Toronto since 2001, and now manages their manufacturing too, from sketch to shipping container.",
+   "isPartOf": {
+    "@id": "https://rossdoell.com/#website"
+   },
+   "about": {
+    "@id": "https://rossdoell.com/#org"
+   },
+   "mainEntity": {
+    "@id": "https://rossdoell.com/#org"
+   },
+   "inLanguage": "en-CA"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Ross + Doell home">
+      <svg viewBox="122 38 96 42" role="img" aria-hidden="true">
+        <path fill-rule="evenodd" d="M 212.31 42.16 L 205.78 47.99 L 205.78 53.48 L 178.71 53.48 L 178.71 75.14 L 198.56 75.14 L 205.78 69.69 L 205.78 75.14 L 212.31 75.14 Z M 185.32 58.95 L 205.78 58.95 L 205.78 69.69 L 185.32 69.69 Z M 126.00 53.48 L 126.00 75.14 L 132.61 75.14 L 132.61 58.95 L 146.31 58.95 L 153.52 53.48 Z M 159.44 55.66 L 159.44 62.22 L 152.02 62.22 L 152.02 66.78 L 159.44 66.78 C 159.44 66.78 159.45 72.35 159.45 72.96 L 164.80 72.96 C 164.80 72.35 164.79 66.78 164.79 66.78 L 172.23 66.78 L 172.23 62.22 L 164.79 62.22 L 164.79 55.66 Z"/>
+      </svg>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="design.html" data-label="Design">Design</a>
+      <a href="manufacturing.html" data-label="Manufacturing">Manufacturing</a>
+      <a href="journal.html" data-label="Journal">Journal</a>
+      <a href="about.html" class="current" data-label="About">About</a>
+      <a href="contact.html" data-label="Contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" hidden>
+  <button class="mobile-nav-close" id="mobile-nav-close" type="button" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <nav class="mobile-nav-links" aria-label="Primary"></nav>
+</div>
+
+<main class="wrap about">
+<div class="about-mark"><svg viewBox="122 38 96 42" role="img" aria-label="Ross + Doell"><path fill-rule="evenodd" d="M 212.31 42.16 L 205.78 47.99 L 205.78 53.48 L 178.71 53.48 L 178.71 75.14 L 198.56 75.14 L 205.78 69.69 L 205.78 75.14 L 212.31 75.14 Z M 185.32 58.95 L 205.78 58.95 L 205.78 69.69 L 185.32 69.69 Z M 126.00 53.48 L 126.00 75.14 L 132.61 75.14 L 132.61 58.95 L 146.31 58.95 L 153.52 53.48 Z M 159.44 55.66 L 159.44 62.22 L 152.02 62.22 L 152.02 66.78 L 159.44 66.78 C 159.44 66.78 159.45 72.35 159.45 72.96 L 164.80 72.96 C 164.80 72.35 164.79 66.78 164.79 66.78 L 172.23 66.78 L 172.23 62.22 L 164.79 62.22 L 164.79 55.66 Z"/></svg><p class="about-est">Est. 2001</p></div>
+<div class="about-text"><h1>Ross + Doell</h1><p>Ross + Doell opened in Toronto in 2001 as an <a href="design.html">industrial design studio</a>, sketching, modelling and engineering physical products for founders and companies who needed a second set of hands. For most of two decades, that&#x27;s what we did: take a rough idea and turn it into a design that was actually ready to build.</p><p>The &#8220;ready to build&#8221; part is what changed things. Starting in the early 2010s, clients kept asking the same follow-up question: now that it&#x27;s designed, who&#x27;s going to make it? We started managing that piece too, quietly and project by project: vetting vendors, running quality control and coordinating logistics alongside the design work.</p><p>In the past couple of years we made that side of the business official. We built a <a href="manufacturing.html">dedicated manufacturing arm</a> with a vetted network of partners across Canada and China, so a client never has to hand their design off to a stranger to get it built. Already have a working design? We&#x27;ll tweak it for manufacturing and take it through production. Same studio, same relationship, from sketch to shipping container.</p></div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-news">
+      <form class="news-form" id="news-form" novalidate>
+        <label class="news-label" for="news-email">Sign up for our newsletter</label>
+        <input class="news-input" id="news-email" name="email" type="email" autocomplete="email" placeholder="Sign up for our newsletter" required>
+        <button class="news-submit" type="submit">Submit</button>
+      </form>
+      <p class="news-status" id="news-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="foot-meta">
+      Toronto, Ontario<br>
+      &#169; 2001&#8211;2026 Ross + Doell Inc. &#183; <a href="legal.html">Legal</a>
+    </div>
+  </div>
+</footer>
+
+<script src="mobile-menu.js"></script>
+<script src="newsletter.js"></script>
+
+</body>
+</html>

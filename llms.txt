@@ -1,0 +1,59 @@
+# Ross + Doell
+
+> Ross + Doell is a product design and manufacturing company in Toronto, Ontario, founded in 2001. It designs physical products and manages their manufacturing through a vetted network of partners across Canada and China, so one team takes a product from sketch to shipping container.
+
+The studio started as an industrial design firm. Clients kept asking who would build their designs, so it began managing manufacturing project by project (vetting vendors, quality control, logistics) and has since made manufacturing a dedicated arm of the business. Pricing is itemized or bundled, as the client prefers.
+
+Clients work with Ross + Doell in four ways:
+
+- Design: We take an idea to a design that’s ready to build.
+- Manufacturing: We source, build and ship a design you already have.
+- Design + manufacturing: One team, from sketch to shipping container.
+- DFM (design for manufacturing) for working designs: We review your design for manufacturing, fix what would cost you at tooling and take it into production.
+
+## Company
+
+- [About Ross + Doell | Toronto Product Design & Manufacturing](https://rossdoell.com/about.html): Ross + Doell has designed physical products in Toronto since 2001, and now manages their manufacturing too, from sketch to shipping container.
+- [Contact](https://rossdoell.com/contact.html): Get in touch with Ross + Doell.
+- [Design](https://rossdoell.com/design.html): Featured product design projects.
+- [All work](https://rossdoell.com/design-all.html): Product design projects by Ross + Doell.
+- [Journal](https://rossdoell.com/journal.html): Notes from the studio and the factory floor.
+
+## Manufacturing services
+
+- [Manufacturing](https://rossdoell.com/manufacturing.html): Prototyping, injection moulding, CNC machining, 3D printing, wiring and sheet metal.
+- [Prototyping](https://rossdoell.com/prototyping.html): Rapid prototyping for product development from Ross + Doell: looks-like models, works-like models and bridge parts, so design decisions are made with real parts before tooling.
+- [Injection Moulding](https://rossdoell.com/injection-moulding.html): Plastic injection moulding from Ross + Doell: mould design and DFM covering draft angles, ejector pins and gates, aluminum vs steel tooling, and production moulding with T1 samples.
+- [CNC Machining](https://rossdoell.com/cnc-machining.html): CNC machining from Ross + Doell: 3-axis and 5-axis milling and turning of aluminum, steel and plastic parts, from real-material prototypes to production, plus jigs and fixtures.
+- [3D Printing](https://rossdoell.com/3d-printing.html): 3D printing services from Ross + Doell: FDM, SLA resin and nylon powder (SLS and MJF) printing for prototypes, complex shapes and short production runs, in 2–5 days.
+- [Wiring](https://rossdoell.com/wiring.html): Custom wire manufacturing, wire harnesses and cable assemblies from Ross + Doell. Wire made to your gauge, insulation, rating and colour spec, printed on the wire, assembled and 100% tested.
+- [Sheet Metal](https://rossdoell.com/sheet-metal.html): Sheet metal fabrication from Ross + Doell: laser cutting, metal stamping, press brake bending, welding and powder coat or anodized finishes for enclosures, brackets and chassis.
+
+## Design work
+
+- [Amber](https://rossdoell.com/amber.html): Amber for Nabu Casa — the clear, injection-moulded polycarbonate enclosure for Home Assistant Yellow, an open-source smart home hub.
+- [Breath Ketone Monitor](https://rossdoell.com/breath-ketone-monitor.html): Breath Ketone Monitor for Biosense — a pocket breath ketone monitor that turns a single breath into a reading.
+- [CANBUS 232](https://rossdoell.com/canbus-232.html): CANBUS 232 for Lawicel — a compact CAN bus interface in a translucent blue enclosure.
+- [Circuit Playground](https://rossdoell.com/circuit-playground.html): Circuit Playground for Adafruit Industries — a learn-to-code electronics board.
+- [Condo Garden Planter](https://rossdoell.com/condo-garden-planter.html): Condo Garden Planter for NueVue Products — a modular raised planter that stacks into tiers, made to bring a garden to a condo balcony.
+- [DF Pro](https://rossdoell.com/df-pro.html): DF Pro for Dayforce — a modular workforce time clock: a touchscreen with add-on badge, biometric and card readers.
+- [End Effector](https://rossdoell.com/end-effector.html): End Effector — a handheld diagnostic tool for verifying connections on an assembly line without damaging pins.
+- [Residential EV Charger](https://rossdoell.com/ev-charger.html): Residential EV Charger for Faraday EV — a compact home EV charger with a soft, lit face, made to look at home on the garage wall.
+- [IONSCAN 600](https://rossdoell.com/ionscan-600.html): IONSCAN 600 for Smiths Detection — a handheld trace detector redesigned for faster response and easier field use.
+- [Sink Caddy](https://rossdoell.com/sink-caddy.html): Sink Caddy for Umbra — a sculpted home for everyday dish tools.
+- [Guidewire Treatment Device](https://rossdoell.com/soundbite.html): Guidewire Treatment Device for Soundbite Medical — a mobile console for a guidewire treatment system, built for the procedure room.
+- [Wellness Screening Station](https://rossdoell.com/wellness-screening-station.html): Wellness Screening Station for Eaigle — a self-serve kiosk for fast, contactless health checks.
+
+## Journal
+
+- [Design it here, build it there](https://rossdoell.com/design-it-here-build-it-there.html): Why a Toronto product design studio now manages manufacturing too, and how the two halves of Ross + Doell work together.
+- [From resin print to steel tool](https://rossdoell.com/from-resin-print-to-steel-tool.html): How Amber, the clear enclosure for Home Assistant Yellow, went from a stack of resin prototypes to an injection-moulded polycarbonate part.
+- [Factory tour: Inside the wiring shop](https://rossdoell.com/inside-our-wire-harness-factory.html): A walk through the factory that draws our custom wire and builds our harnesses: stranding, extrusion, marking, crimping, assembly, over-moulding and testing.
+- [Draft angles, explained in five minutes](https://rossdoell.com/draft-angles-explained.html): What draft is, why every moulded part needs it, and how much to add, with the rules of thumb we use on every injection-moulded design.
+- [Factory tour: Inside the metal shop](https://rossdoell.com/inside-our-sheet-metal-factory.html): A walk through the factory that cuts, bends, stamps, machines and finishes our metal parts, from flat stock to powder-coated enclosures.
+- [How we vet a factory before the first sample](https://rossdoell.com/how-we-vet-a-factory.html): The checks a new factory goes through before we trust it with a client's part: documents, relationships, a paid sample and how it communicates.
+
+## Optional
+
+- [Legal](https://rossdoell.com/legal.html): Terms of Service and Privacy Policy for Ross + Doell.
+

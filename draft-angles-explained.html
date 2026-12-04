@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft angles, explained in five minutes &#8212; Ross + Doell</title>
+<meta name="description" content="What draft is, why every moulded part needs it, and how much to add, with the rules of thumb we use on every injection-moulded design.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://rossdoell.com/draft-angles-explained.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ross + Doell">
+<meta property="og:title" content="Draft angles, explained in five minutes &#8212; Ross + Doell">
+<meta property="og:description" content="What draft is, why every moulded part needs it, and how much to add, with the rules of thumb we use on every injection-moulded design.">
+<meta property="og:url" content="https://rossdoell.com/draft-angles-explained.html">
+<meta property="og:image" content="https://rossdoell.com/images/injection-moulding/design.webp">
+<meta property="og:image:alt" content="A clear moulded enclosure. Every wall tapers slightly toward the open end.">
+<meta property="article:published_time" content="2026-12-01">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="journal-post.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Ross + Doell home">
+      <svg viewBox="122 38 96 42" role="img" aria-hidden="true">
+        <path fill-rule="evenodd" d="M 212.31 42.16 L 205.78 47.99 L 205.78 53.48 L 178.71 53.48 L 178.71 75.14 L 198.56 75.14 L 205.78 69.69 L 205.78 75.14 L 212.31 75.14 Z M 185.32 58.95 L 205.78 58.95 L 205.78 69.69 L 185.32 69.69 Z M 126.00 53.48 L 126.00 75.14 L 132.61 75.14 L 132.61 58.95 L 146.31 58.95 L 153.52 53.48 Z M 159.44 55.66 L 159.44 62.22 L 152.02 62.22 L 152.02 66.78 L 159.44 66.78 C 159.44 66.78 159.45 72.35 159.45 72.96 L 164.80 72.96 C 164.80 72.35 164.79 66.78 164.79 66.78 L 172.23 66.78 L 172.23 62.22 L 164.79 62.22 L 164.79 55.66 Z"/>
+      </svg>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="design.html" data-label="Design">Design</a>
+      <a href="manufacturing.html" data-label="Manufacturing">Manufacturing</a>
+      <a href="journal.html" class="current" data-label="Journal">Journal</a>
+      <a href="about.html" data-label="About">About</a>
+      <a href="contact.html" data-label="Contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" hidden>
+  <button class="mobile-nav-close" id="mobile-nav-close" type="button" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <nav class="mobile-nav-links" aria-label="Primary"></nav>
+</div>
+
+<main class="lr">
+<article>
+<div class="wrap lr-head lr-long"><div class="lr-title"><p class="eyebrow">Injection moulding &#183; Design</p><h1>Draft angles, explained in five minutes</h1></div><p class="meta"><time datetime="2026-12-01">1 Dec 2026</time> &#183; 3 min read</p></div>
+<div class="wrap c-mosaic lr-mosaic"><div class="m photo c-big"><img src="images/injection-moulding/design.webp" alt="A clear moulded enclosure. Every wall tapers slightly toward the open end." style="object-position:50% 50%"></div><div class="m photo c-s1"><img src="images/sink-caddy/photo-2.webp" alt="The Umbra sink caddy, moulded in one piece." style="object-position:50% 62%"></div><div class="m photo c-s2"><img src="images/how-we-vet-a-factory/moulds.webp" alt="Steel injection moulds in storage. Every cavity has its draft cut in." style="object-position:62% 62%"></div></div>
+<div class="wrap lr-body">
+<div class="lr-text"><p>Look closely at almost any plastic part and you&#x27;ll notice the walls aren&#x27;t quite straight. A cup is wider at the rim than the base. The sides of a phone case lean in by a hair. That lean is draft, and without it most moulded parts would never come out of the tool.</p><p>It&#x27;s one of the first things we check on any part headed for injection moulding, and one of the easiest to get wrong if you design in CAD without thinking about the mould.</p></div>
+<div class="lr-media"><figure><div class="m drawing"><svg class="lr-svg" viewBox="0 0 840 360" role="img" aria-labelledby="draft-t">
+<title id="draft-t">Cross-section of a moulded cup. Its walls taper outward by a small angle toward the open end, in the direction the mould opens.</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- part: a cup in section, walls drafted outward toward the open (top) end -->
+  <path d="M262 92 L286 292 L554 292 L578 92 L556 92 L534 270 L306 270 L284 92 Z" fill="#E73F35" fill-opacity=".14" stroke="#E73F35" stroke-width="2.5"/>
+  <!-- vertical reference and angle on the right wall -->
+  <path d="M578 92 L578 300" stroke="#231F20" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <path d="M578 210 A118 118 0 0 0 563.6 207.6" stroke="#231F20" stroke-opacity=".8" stroke-width="1.5"/>
+  <!-- line of draw -->
+  <path d="M420 230 L420 40" stroke="#231F20" stroke-opacity=".8" stroke-width="2"/>
+  <path d="M408 56 L420 38 L432 56" stroke="#231F20" stroke-opacity=".8" stroke-width="2"/>
+  <!-- parting line -->
+  <path d="M190 92 L650 92" stroke="#231F20" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 6"/>
+</g>
+<g font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#231F20" fill-opacity=".75">
+  <text x="440" y="60">Mould opens</text>
+  <text x="596" y="200">Draft angle,</text>
+  <text x="596" y="220">starting at 1&#176;</text>
+  <text x="660" y="97">Parting line</text>
+  <text x="420" y="326" text-anchor="middle">Moulded part, in section</text>
+</g>
+</svg></div><figcaption>Draft tapers each wall away from the direction the mould opens, so the part slides free instead of dragging.</figcaption></figure></div>
+<div class="lr-text"><h2>What draft does</h2><p>When plastic cools in a mould it shrinks, and it shrinks onto the core: the half of the tool that forms the inside of the part. A perfectly vertical wall has to be dragged the full height of the core to get off. It scuffs, it sticks, and the ejector pins push hard enough to leave marks or bend the part.</p><p>Add a degree or two of taper and the part breaks free the moment it moves. Ejection is cleaner, cycle times are shorter, and the surface you designed is the surface you get.</p></div>
+<div class="lr-text"><blockquote class="pull"><p>Draft is the difference between a part that falls out and one that has to be pried out.</p></blockquote></div>
+<div class="lr-text"><h2>How much to add</h2><p>Our starting point is 1&#176; on most walls. From there, it&#x27;s the surface finish that decides how much more a face needs.</p><p>Texture changes everything. A textured face has tiny undercuts across its whole surface, so it needs much more draft: a common rule is about 1.5&#176; for every 0.025 mm (0.001 in) of texture depth, on top of the base angle. Polished faces, like the clear walls on Amber, can get by with less.</p></div>
+<div class="lr-media lr-pair"><figure><div class="m photo" style="aspect-ratio:1/1"><img src="images/sink-caddy/photo-3.webp" alt="The sink caddy, in a soft blue." loading="lazy"></div><figcaption>The sink caddy, in a soft blue.</figcaption></figure><figure><div class="m photo" style="aspect-ratio:1/1"><img src="images/sink-caddy/photo-1.webp" alt="The parting line, drawn in, as the mould sees the part." loading="lazy"></div><figcaption>The parting line, drawn in, as the mould sees the part.</figcaption></figure></div>
+<div class="lr-text"><h2>Where it goes</h2><p>Draft always runs in the direction the mould opens, which is called the line of draw. Faces either side of the parting line, where the two halves of the tool meet, taper away from it in opposite directions. Ribs, bosses and snap features all need it too, and they are where it is most often forgotten.</p><p>Sometimes a face genuinely has to be straight, for a sliding fit or a seal. That is possible with side actions or careful polishing, but it costs money in the tool, so it should be a decision, not an accident.</p></div>
+<div class="lr-media lr-wide" style="--pos:50% 50%"><figure><div class="m photo" style="aspect-ratio:21/9"><img src="images/injection-moulding/tooling-mobile.webp" alt="A mould insert being cut. The draft is designed in here, not added later." loading="lazy"></div><figcaption>A mould insert being cut. The draft is designed in here, not added later.</figcaption></figure></div>
+<div class="lr-text"><h2>Checking it</h2><p>Every major CAD package has a draft analysis that colours each face by its angle against the line of draw. We run it before anything goes to a toolmaker, and the toolmaker runs it again in their design for manufacturing review. Finding a missing degree on screen costs an afternoon. Finding it in hardened steel costs weeks.</p></div>
+<div class="lr-text lr-end"><section class="take" aria-label="Takeaways"><h2>Draft, in four lines</h2><ul><li>Start at 1&#176;.</li><li>Make any straight face a decision, not an accident.</li><li>Add about 1.5&#176; per 0.025 mm of texture depth.</li><li>Run a draft analysis before the design goes to the toolmaker.</li></ul></section><dl class="facts"><div><dt>Applies to</dt><dd>Injection moulding, die casting, urethane casting</dd></div><div><dt>Starting point</dt><dd>1&#176; per side</dd></div><div><dt>Textured faces</dt><dd>+1.5&#176; per 0.025 mm of depth</dd></div><div><dt>Process</dt><dd><a href="injection-moulding.html">Injection moulding at Ross + Doell</a></dd></div></dl></div>
+</div>
+</article>
+<section class="wrap related" aria-labelledby="related-h"><div class="related-head"><h2 id="related-h">More from the journal</h2><a href="journal.html">All posts</a></div><ul><li><a class="post" href="from-resin-print-to-steel-tool.html"><div class="post-media"><img src="images/amber/photo-4.webp" alt="" loading="lazy"></div><div><h3 class="post-title">From resin print to steel tool</h3><time class="post-date" datetime="2026-12-03">3 Dec 2026</time></div></a></li><li><a class="post" href="inside-our-sheet-metal-factory.html"><div class="post-media"><img src="images/inside-our-sheet-metal-factory/enclosures.webp" alt="" loading="lazy"></div><div><h3 class="post-title">Factory tour: Inside the metal shop</h3><time class="post-date" datetime="2026-11-30">30 Nov 2026</time></div></a></li><li><a class="post" href="how-we-vet-a-factory.html"><div class="post-media"><img src="images/how-we-vet-a-factory/moulds.webp" alt="" loading="lazy"></div><div><h3 class="post-title">How we vet a factory before the first sample</h3><time class="post-date" datetime="2026-11-29">29 Nov 2026</time></div></a></li></ul></section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-news">
+      <form class="news-form" id="news-form" novalidate>
+        <label class="news-label" for="news-email">Sign up for our newsletter</label>
+        <input class="news-input" id="news-email" name="email" type="email" autocomplete="email" placeholder="Sign up for our newsletter" required>
+        <button class="news-submit" type="submit">Submit</button>
+      </form>
+      <p class="news-status" id="news-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="foot-meta">
+      Toronto, Ontario<br>
+      &#169; 2001&#8211;2026 Ross + Doell Inc. &#183; <a href="legal.html">Legal</a>
+    </div>
+  </div>
+</footer>
+
+<script src="header-scroll.js"></script>
+<script src="mobile-menu.js"></script>
+<script src="newsletter.js"></script>
+
+</body>
+</html>

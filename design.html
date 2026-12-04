@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design — Ross + Doell</title>
+<meta name="description" content="Featured product design projects.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://rossdoell.com/design.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ross + Doell">
+<meta property="og:title" content="Design — Ross + Doell">
+<meta property="og:description" content="Featured product design projects.">
+<meta property="og:url" content="https://rossdoell.com/design.html">
+<meta property="og:image" content="https://rossdoell.com/images/shared/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toronto skyline with the words Design it here. Build it there.">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // slide the content in only when arriving from the other Design view
+  (function(){ var r=document.documentElement; r.dataset.view='featured';
+    try{ var t=+sessionStorage.getItem('rd-view-switch'); sessionStorage.removeItem('rd-view-switch');
+      if(t && Date.now()-t < 3000) r.classList.add('vs-enter'); }catch(e){} })();
+</script>
+<link rel="stylesheet" href="view-switch.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* the Featured view: the swipeable carousel from the Manufacturing page,
+     carrying the six featured projects. The page is locked to the viewport
+     so the carousel is the whole screen. */
+  /* reserve the same scrollbar space All work has, so the page (and the
+     menu bar) shares the same centre line on both views */
+  html{ height:100%; scrollbar-gutter:stable; }
+  body{ height:100vh; height:100dvh; overflow:hidden; }
+  main{ display:flex; flex-direction:column; overflow:hidden; min-height:0; }
+
+  .carousel-section{
+    flex:1 1 auto; min-height:0;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-block:1.5rem 8rem; /* clears the switcher with an equal gap above it */
+    position:relative;
+  }
+
+  /* project name + client, swapped in above whichever tile is centered,
+     left-aligned to that tile */
+  .carousel-title-stage{ margin-bottom:.6rem; flex:0 0 auto; position:relative; }
+  .carousel-title{
+    display:inline-flex; align-items:baseline; gap:.75rem; margin:0;
+    font-size:clamp(.91rem, .65rem + 1.3vw, 1.56rem); font-weight:600; letter-spacing:-0.01em;
+    color:var(--text-60); opacity:0; white-space:nowrap;
+    transform:translate(var(--tx, 0px), 0);
+  }
+  .carousel-company{
+    font-size:.78rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--muted);
+  }
+  .carousel-title.show{ animation:titleIn .6s cubic-bezier(.16,.84,.44,1) forwards; }
+  @keyframes titleIn{
+    from{ opacity:0; transform:translate(var(--tx, 0px), 14px); }
+    to{ opacity:1; transform:translate(var(--tx, 0px), 0); }
+  }
+  @media (prefers-reduced-motion: reduce){ .carousel-title{ opacity:1 !important; transform:translate(var(--tx, 0px), 0) !important; } }
+
+  /* horizontal, draggable, snapping track */
+  .carousel-viewport{
+    flex:0 0 auto; height:var(--tile-size, 50vmin);
+    width:100%; overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; cursor:grab; touch-action:pan-x;
+  }
+  .carousel-viewport::-webkit-scrollbar{ display:none; }
+  .carousel-viewport.dragging{ cursor:grabbing; scroll-snap-type:none; }
+  .carousel-viewport:focus-visible{ outline:2px solid var(--red); outline-offset:-2px; }
+
+  .carousel-track{ display:flex; align-items:center; height:100%; gap:7vw; }
+
+  .tile-card{
+    display:block; flex:0 0 auto; scroll-snap-align:center; text-decoration:none;
+    height:var(--tile-size, 50vmin); width:var(--tile-size, 50vmin);
+    pointer-events:none; /* only the centered tile responds to mouse/touch */
+  }
+  .tile-card.active{ pointer-events:auto; }
+  .tile-card:focus-visible{ outline:2px solid var(--red); outline-offset:4px; }
+  .tile-media{
+    position:relative; width:100%; height:100%; overflow:hidden; background:var(--line);
+    container-type:inline-size;
+    transform:scale(.88); opacity:.6;
+    transition:transform .5s cubic-bezier(.22,.9,.32,1), opacity .5s ease;
+  }
+  .tile-card.active .tile-media{ transform:scale(1); opacity:1; }
+  .tile-card img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; -webkit-user-drag:none; user-select:none; }
+  .tile-card.active:hover img{ transform:scale(1.04); }
+  @media (prefers-reduced-motion: reduce){ .tile-media, .tile-card img{ transition:none; } }
+
+  .tile-hover{
+    position:absolute; inset:0; display:flex; align-items:center; padding:2rem;
+    background:linear-gradient(to right, rgba(15,13,14,.6), rgba(15,13,14,.15) 70%, transparent);
+    opacity:0; transition:opacity .3s ease;
+  }
+  .tile-card.active:hover .tile-hover, .tile-card.active:focus-visible .tile-hover{ opacity:1; }
+  .tile-hover-inner{ border-left:2px solid var(--red); padding-left:1.25rem; max-width:34ch; }
+  .tile-hover-inner p{ color:#fff; font-size:clamp(1rem, 7cqw, 1.6rem); line-height:1.25; }
+  .tile-hover-more{
+    display:inline-flex; align-items:center; gap:.4rem; margin-top:.9rem;
+    color:#fff; font-weight:600; font-size:.85rem; letter-spacing:.01em;
+  }
+  .tile-hover-more svg{ width:14px; height:14px; transition:transform .2s ease; }
+  .tile-card:hover .tile-hover-more svg{ transform:translateX(3px); }
+
+  /* index counter: small, on the title's row above the tile, its right
+     edge lined up with the centred tile's right edge */
+  .carousel-index{
+    position:absolute; left:0; bottom:.45em; line-height:1;
+    font-size:.72rem; letter-spacing:.08em; color:var(--red); font-variant-numeric:tabular-nums;
+    transform:translate(var(--ix, 0px), 0);
+  }
+  .carousel-index .idx-current{ font-weight:700; }
+
+  /* Featured / All work switcher: the "pale ink" bar. A square block in a
+     light warm grey with dark text, so it sits quietly on the white page.
+     The current view gets orange text, and an orange rule along the bottom
+     edge slides across when you switch. Dark mode uses a slightly brighter
+     grey so it still stands off the dark page. */
+  :root{
+    --bar-bg:#ECEAE9; --bar-fg:#231F20; --bar-shadow:0 8px 24px rgba(35,31,32,.1);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){ --bar-bg:#F2F1F1; --bar-fg:#231F20; --bar-shadow:0 8px 24px rgba(0,0,0,.4); }
+  }
+  :root[data-theme="dark"]{ --bar-bg:#F2F1F1; --bar-fg:#231F20; --bar-shadow:0 8px 24px rgba(0,0,0,.4); }
+  .view-switch{
+    position:fixed; z-index:30; left:50%; transform:translateX(-50%);
+    bottom:calc(2.5rem + env(safe-area-inset-bottom, 0px));
+    display:grid; grid-template-columns:1fr 1fr;
+    width:15rem; /* fixed, so the bar doesn't change size when the bold label switches */
+    background:var(--bar-bg); box-shadow:var(--bar-shadow);
+  }
+  .view-switch .indicator{
+    position:absolute; bottom:0; left:0; width:50%; height:3px; background:var(--red);
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+  }
+  .view-switch[data-active="1"] .indicator{ transform:translateX(100%); }
+  .view-switch a{
+    text-decoration:none; white-space:nowrap; text-align:center;
+    font-size:.92rem; font-weight:500; letter-spacing:.01em;
+    color:var(--bar-fg); opacity:.62;
+    padding:.85rem 1.6rem .95rem;
+    transition:opacity .2s ease, color .2s ease;
+  }
+  /* matches the header links: hover turns orange, current is bold orange */
+  .view-switch a:hover{ color:var(--red); opacity:1; }
+  .view-switch a[aria-current="page"]{ color:var(--red); opacity:1; font-weight:700; }
+  .view-switch a:focus-visible{ outline:2px solid var(--red); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){ .view-switch .indicator{ transition:none; } }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Ross + Doell home">
+      <svg viewBox="122 38 96 42" role="img" aria-hidden="true">
+        <path fill-rule="evenodd" d="M 212.31 42.16 L 205.78 47.99 L 205.78 53.48 L 178.71 53.48 L 178.71 75.14 L 198.56 75.14 L 205.78 69.69 L 205.78 75.14 L 212.31 75.14 Z M 185.32 58.95 L 205.78 58.95 L 205.78 69.69 L 185.32 69.69 Z M 126.00 53.48 L 126.00 75.14 L 132.61 75.14 L 132.61 58.95 L 146.31 58.95 L 153.52 53.48 Z M 159.44 55.66 L 159.44 62.22 L 152.02 62.22 L 152.02 66.78 L 159.44 66.78 C 159.44 66.78 159.45 72.35 159.45 72.96 L 164.80 72.96 C 164.80 72.35 164.79 66.78 164.79 66.78 L 172.23 66.78 L 172.23 62.22 L 164.79 62.22 L 164.79 55.66 Z"/>
+      </svg>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="design.html" class="current" data-label="Design">Design</a>
+      <a href="manufacturing.html" data-label="Manufacturing">Manufacturing</a>
+      <a href="journal.html" data-label="Journal">Journal</a>
+      <a href="about.html" data-label="About">About</a>
+      <a href="contact.html" data-label="Contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" hidden>
+  <button class="mobile-nav-close" id="mobile-nav-close" type="button" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <nav class="mobile-nav-links" aria-label="Primary"></nav>
+</div>
+
+<main>
+
+  <section class="carousel-section t-target" aria-label="Featured projects" id="carousel-section">
+    <div class="carousel-title-stage">
+      <h1 class="carousel-title" id="carousel-title"></h1>
+      <span class="carousel-index" id="carousel-index" aria-hidden="true">01 // 06</span>
+    </div>
+
+    <div class="carousel-viewport" id="carousel-viewport" tabindex="0" role="region" aria-label="Featured projects, swipe or use arrow keys to browse">
+      <div class="carousel-track" id="carousel-track"></div>
+    </div>
+
+  </section>
+</main>
+
+<nav class="view-switch" aria-label="Design views" data-active="0">
+  <span class="indicator" aria-hidden="true"></span>
+  <a href="design.html" aria-current="page">Featured</a>
+  <a href="design-all.html">All work</a>
+</nav>
+
+
+<script src="header-scroll.js"></script>
+<script src="mobile-menu.js"></script>
+<script>
+(function(){
+  var section = document.getElementById('carousel-section');
+  var viewport = document.getElementById('carousel-viewport');
+  var track = document.getElementById('carousel-track');
+  var titleEl = document.getElementById('carousel-title');
+  var indexEl = document.getElementById('carousel-index');
+  var titleStage = document.querySelector('.carousel-title-stage');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var TILES = [
+    { name:'Sink Caddy', company:'Umbra', href:'sink-caddy.html', img:'images/tiles/sink-caddy.webp', alt:'Orange Umbra Sink Caddy, product render', desc:'A sculpted sink caddy that turns everyday dish tools into a clean, considered counter object.' },
+    { name:'Amber', company:'Nabu Casa', href:'amber.html', img:'images/tiles/amber.webp', alt:'Amber, a clear polycarbonate smart home hub enclosure, product render', desc:'A clear, injection-moulded enclosure for an open-source smart home hub.' },
+    { name:'IONSCAN 600', company:'Smiths', href:'ionscan-600.html', img:'images/tiles/ionscan-600.webp', alt:'IONSCAN 600 trace detector in Smiths Detection blue, product render', desc:'A handheld trace detector redesigned for faster response and easier field use in security screening.' },
+    { name:'Circuit Playground', company:'Adafruit Industries', href:'circuit-playground.html', img:'images/tiles/circuit-playground.webp', alt:'Circuit Playground in its clear enclosure with its LEDs lit', desc:'A learn-to-code electronics board designed to make hardware approachable.' },
+    { name:'End Effector', company:'ARCX', href:'end-effector.html', img:'images/tiles/end-effector.webp', alt:'End Effector assembly-line diagnostic tool, product render', desc:'A handheld diagnostic tool for verifying connections on an assembly line without damaging pins.' },
+    { name:'Wellness Screening Station', company:'Eaigle', href:'wellness-screening-station.html', img:'images/tiles/wellness-screening-station.webp', alt:'Wellness Screening Station kiosk in a building lobby', desc:'A self-serve kiosk for fast, contactless health screening at building entrances.' }
+  ];
+  var N = TILES.length;
+
+  // three consecutive copies so the track loops endlessly in either
+  // direction; the active tile is always kept inside the middle copy
+  function tileHTML(t, copy){
+    var hidden = copy === 1 ? '' : ' aria-hidden="true" tabindex="-1"';
+    return '<a class="tile-card" href="' + t.href + '" data-i="' + TILES.indexOf(t) + '"' + hidden + '>'
+      + '<div class="tile-media"><img src="' + t.img + '" alt="' + (copy === 1 ? t.alt : '') + '" draggable="false">'
+      + '<div class="tile-hover"><div class="tile-hover-inner"><p>' + t.desc + '</p>'
+      + '<span class="tile-hover-more">View project'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+      + '</span></div></div></div></a>';
+  }
+  var html = '';
+  for(var copy = 0; copy < 3; copy++){
+    for(var i = 0; i < N; i++){ html += tileHTML(TILES[i], copy); }
+  }
+  track.innerHTML = html;
+
+  var cards = Array.prototype.slice.call(track.children);
+  var activeIndex = N;
+  var setWidth = 0;
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+  function sizeTiles(){
+    var sectionH = section.clientHeight;
+    var cs = getComputedStyle(section);
+    var reserved = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    function outerH(el){
+      var cs = getComputedStyle(el);
+      return el.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    }
+    var titleH = outerH(titleStage);
+    var controlsH = 0;
+    var availH = sectionH - reserved - titleH - controlsH;
+    // phones get a wider tile so the project still reads at a glance
+    var widthShare = viewport.clientWidth < 700 ? 0.78 : 0.554;
+    var availW = viewport.clientWidth * widthShare;
+    var size = Math.max(0, Math.min(availH, availW));
+    section.style.setProperty('--tile-size', size + 'px');
+  }
+
+  function measure(){
+    setWidth = cards[N].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+  }
+
+  function centerPadding(){
+    var tileWidth = cards[0].getBoundingClientRect().width;
+    var padPx = Math.max(0, (viewport.clientWidth - tileWidth) / 2);
+    track.style.paddingLeft = padPx + 'px';
+    track.style.paddingRight = padPx + 'px';
+  }
+
+  function snapTo(index){
+    var cardRect = cards[index].getBoundingClientRect();
+    var vpRect = viewport.getBoundingClientRect();
+    viewport.scrollLeft += (cardRect.left + cardRect.width / 2) - (vpRect.left + vpRect.width / 2);
+  }
+
+  function positionTitle(){
+    var cardRect = cards[activeIndex].getBoundingClientRect();
+    var sectionRect = section.getBoundingClientRect();
+    titleEl.style.setProperty('--tx', (cardRect.left - sectionRect.left) + 'px');
+  }
+
+  function positionIndex(){
+    var cardRect = cards[activeIndex].getBoundingClientRect();
+    var sectionRect = section.getBoundingClientRect();
+    var w = indexEl.getBoundingClientRect().width;
+    indexEl.style.setProperty('--ix', (cardRect.right - sectionRect.left - w) + 'px');
+  }
+
+  function setTitle(t){
+    titleEl.classList.remove('show');
+    if(!reduced){ void titleEl.offsetWidth; } // restart the entrance animation
+    positionTitle();
+    titleEl.innerHTML = '';
+    titleEl.appendChild(document.createTextNode(t.name));
+    var co = document.createElement('span');
+    co.className = 'carousel-company';
+    co.textContent = t.company;
+    titleEl.appendChild(co);
+    titleEl.classList.add('show');
+  }
+
+  function setIndexText(){
+    indexEl.innerHTML = '<span class="idx-current">' + pad((activeIndex % N) + 1) + '</span> // ' + pad(N);
+    positionIndex();
+  }
+
+  // wait for the snap to settle before swapping the label, so it lines up
+  // with the tile's resting position rather than a mid-scroll one
+  var lastShownIndex = null;
+  var settleTimer = null;
+  function refreshLabel(){
+    if(activeIndex === lastShownIndex) return;
+    lastShownIndex = activeIndex;
+    setTitle(TILES[activeIndex % N]);
+    setIndexText();
+  }
+
+  function updateActive(){
+    var vpRect = viewport.getBoundingClientRect();
+    var vpCenter = vpRect.left + vpRect.width / 2;
+    var closestIndex = activeIndex, closestDist = Infinity;
+    cards.forEach(function(card, i){
+      var r = card.getBoundingClientRect();
+      var d = Math.abs(r.left + r.width / 2 - vpCenter);
+      if(d < closestDist){ closestDist = d; closestIndex = i; }
+    });
+
+    // silently rewrap into the middle copy so there are tiles on both sides
+    if(closestIndex < N){
+      viewport.scrollLeft += setWidth;
+      closestIndex += N;
+    } else if(closestIndex >= 2 * N){
+      viewport.scrollLeft -= setWidth;
+      closestIndex -= N;
+    }
+
+    activeIndex = closestIndex;
+    cards.forEach(function(c, i){ c.classList.toggle('active', i === activeIndex); });
+
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(refreshLabel, reduced ? 0 : 110);
+  }
+
+  function goTo(index){
+    index = Math.max(0, Math.min(cards.length - 1, index));
+    cards[index].scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+  }
+
+  var ticking = false;
+  viewport.addEventListener('scroll', function(){
+    if(!ticking){
+      ticking = true;
+      requestAnimationFrame(function(){ ticking = false; updateActive(); });
+    }
+  }, { passive: true });
+
+  // a wheel/trackpad gesture moves exactly one tile
+  var wheelAccum = 0, wheelResetTimer = null, wheelLocked = false;
+  var WHEEL_THRESHOLD = 24;
+  viewport.addEventListener('wheel', function(e){
+    var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if(delta === 0) return;
+    e.preventDefault();
+    if(wheelLocked) return;
+    wheelAccum += delta;
+    clearTimeout(wheelResetTimer);
+    wheelResetTimer = setTimeout(function(){ wheelAccum = 0; }, 200);
+    if(Math.abs(wheelAccum) >= WHEEL_THRESHOLD){
+      var dir = wheelAccum > 0 ? 1 : -1;
+      wheelAccum = 0;
+      clearTimeout(wheelResetTimer);
+      wheelLocked = true;
+      goTo(activeIndex + dir);
+      setTimeout(function(){ wheelLocked = false; }, reduced ? 0 : 500);
+    }
+  }, { passive: false });
+
+  // mouse click-and-drag (touch uses native swipe scrolling)
+  var isDown = false, startX = 0, startScroll = 0, moved = false, pointerId = null;
+  viewport.addEventListener('pointerdown', function(e){
+    if(e.pointerType !== 'mouse') return;
+    isDown = true; moved = false;
+    startX = e.clientX; startScroll = viewport.scrollLeft;
+    pointerId = e.pointerId;
+  });
+  viewport.addEventListener('pointermove', function(e){
+    if(!isDown) return;
+    var dx = e.clientX - startX;
+    if(!moved && Math.abs(dx) > 6){
+      moved = true;
+      viewport.classList.add('dragging');
+      try{ viewport.setPointerCapture(pointerId); }catch(err){}
+    }
+    if(moved){ viewport.scrollLeft = startScroll - dx; }
+  });
+  function endDrag(){
+    if(!isDown) return;
+    isDown = false;
+    if(moved){
+      viewport.classList.remove('dragging');
+      try{ viewport.releasePointerCapture(pointerId); }catch(err){}
+      goTo(activeIndex); // settle onto the nearest tile
+    }
+  }
+  viewport.addEventListener('pointerup', endDrag);
+  viewport.addEventListener('pointercancel', endDrag);
+  viewport.addEventListener('pointerleave', endDrag);
+
+  // tiles are normal links; only swallow the click that ends a drag
+  cards.forEach(function(card){
+    card.addEventListener('click', function(e){
+      if(moved){ e.preventDefault(); moved = false; }
+    });
+  });
+
+  viewport.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight'){ e.preventDefault(); goTo(activeIndex + 1); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); goTo(activeIndex - 1); }
+    if(e.key === 'Enter'){ cards[activeIndex].click(); }
+  });
+
+  function resettle(){
+    sizeTiles();
+    measure();
+    centerPadding();
+    snapTo(activeIndex);
+    positionTitle();
+    positionIndex();
+  }
+  window.addEventListener('resize', resettle);
+
+  resettle();
+  cards[activeIndex].classList.add('active');
+  setTitle(TILES[0]);
+  setIndexText();
+  lastShownIndex = activeIndex;
+
+  // re-measure once layout and fonts have settled
+  requestAnimationFrame(resettle);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(resettle); }
+})();
+</script>
+<script src="view-switch.js"></script>
+</body>
+</html>

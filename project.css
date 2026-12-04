@@ -13,18 +13,20 @@
 }
 .project-intro p{ font-size:1.1rem; line-height:1.75; color:var(--muted); }
 .project-intro p + p{ margin-top:1.25rem; }
-.project-gallery{ border-top:1px solid var(--line); padding-block:5rem; }
+.project-gallery{ position:relative; padding-block:5rem; }
 .gallery-wide{ display:grid; gap:1.875rem; }
 .project-cta{
-  border-top:1px solid var(--line); padding-block:4rem;
+  position:relative; padding-block:4rem;
   display:flex; justify-content:center;
 }
-.btn-primary{
-  display:inline-block; background:var(--red); color:#fff; text-decoration:none;
-  font-weight:600; font-size:.95rem; letter-spacing:.01em;
-  padding:1rem 2.25rem; transition:background .2s ease;
+/* Divider lines run between the page margins, in line with the text and
+   photos. Only a line that touches a full-bleed element runs edge to edge:
+   the intro's top line, which sits right under the full-width hero. */
+.project-gallery::before, .project-cta::before{
+  content:''; position:absolute; top:0; height:1px; background:var(--line);
+  left:var(--wrap-pad); right:var(--wrap-pad);
 }
-.btn-primary:hover{ background:var(--red-deep); }
+/* .btn-primary is styled in styles.css with the site-wide buttons */
 
 /* default photo frames: wide shots are 16:9 and photos fill their frame;
    pages with transparent renders override these to sit them on a backdrop */

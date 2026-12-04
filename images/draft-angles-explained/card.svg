@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+<rect width="400" height="500" fill="#F4F3F3"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M70 170 L92 370 L248 370 L270 170 L248 170 L228 348 L112 348 L92 170 Z" fill="#E73F35" fill-opacity=".14" stroke="#E73F35" stroke-width="2.5"/>
+  <path d="M270 170 L270 385" stroke="#231F20" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <path d="M270 280 A110 110 0 0 0 258 279.3" stroke="#231F20" stroke-opacity=".8" stroke-width="1.5"/>
+  <path d="M170 318 L170 78" stroke="#231F20" stroke-opacity=".8" stroke-width="2"/>
+  <path d="M158 94 L170 76 L182 94" stroke="#231F20" stroke-opacity=".8" stroke-width="2"/>
+  <path d="M30 170 L370 170" stroke="#231F20" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 6"/>
+</g>
+<g font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#231F20" fill-opacity=".75">
+  <text x="186" y="98">Mould opens</text>
+  <text x="370" y="158" text-anchor="end">Parting line</text>
+  <text x="284" y="268">Draft angle,</text>
+  <text x="284" y="288">starting at 1°</text>
+  <text x="170" y="420" text-anchor="middle">Moulded part, in section</text>
+</g>
+</svg>

@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturing — Ross + Doell</title>
+<meta name="description" content="Prototyping, injection moulding, CNC machining, 3D printing, wiring and sheet metal.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://rossdoell.com/manufacturing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ross + Doell">
+<meta property="og:title" content="Manufacturing — Ross + Doell">
+<meta property="og:description" content="Prototyping, injection moulding, CNC machining, 3D printing, wiring and sheet metal.">
+<meta property="og:url" content="https://rossdoell.com/manufacturing.html">
+<meta property="og:image" content="https://rossdoell.com/images/shared/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toronto skyline with the words Design it here. Build it there.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  /* the big headings use a solid grey (the same shade as 60% black on white)
+     so touching letters like "rt" never show a darker overlap */
+  :root{ --text-80:rgba(0,0,0,.6); --rule:rgba(35,31,32,.14); --heading-grey:#666; }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){ --text-80:rgba(242,241,241,1); --rule:rgba(242,241,241,.16); --heading-grey:#F2F1F1; }
+  }
+  :root[data-theme="dark"]{ --text-80:rgba(242,241,241,1); --rule:rgba(242,241,241,.16); --heading-grey:#F2F1F1; }
+
+  .eyebrow{
+    margin:0 0 1.25rem; font-size:.75rem; font-weight:600; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted);
+  }
+  .num{ font-variant-numeric:tabular-nums; color:var(--red); font-weight:600; }
+
+  /* the page is three panels, each at least a screen tall (less the
+     fixed 120px header), with its content centred in it */
+  .panel{
+    min-height:calc(100svh - 120px);
+    display:flex; flex-direction:column; justify-content:center;
+    overflow-x:clip; /* parts waiting to slide in never widen the page */
+    padding-block:clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  /* the header stays put on this page, whatever the scroll */
+  header.header-hidden{ transform:none; }
+
+  /* phones and short screens: panels stack and scroll normally, and each
+     one's contents slide in the first time it comes into view */
+  .js .reveal{
+    opacity:0; transform:translateX(40px);
+    transition:opacity .55s cubic-bezier(.16,.84,.44,1), transform .55s cubic-bezier(.16,.84,.44,1);
+    transition-delay:calc(var(--d, 0) * 50ms);
+  }
+  .js .panel.in .reveal{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .js .reveal{ opacity:1; transform:none; }
+  }
+  .pager{ display:none; }
+
+  /* Deck mode (desktop and tablet-landscape screens, motion allowed): the
+     page is one fixed screen with no footer and no scrolling. The three
+     panels are stacked on it, and the wheel, trackpad, arrow keys or a swipe
+     step between them. Like the Featured / All work switch on the Design
+     page, the current panel slides out sideways and the next slides in from
+     the other side, as one piece; the direction alternates each step (first
+     step in from the right, second in from the left), and stepping back
+     reverses it. Phones and short screens keep the stacked layout above. */
+  @media (min-width:901px) and (min-height:620px) and (prefers-reduced-motion:no-preference){
+    html, body{ height:100%; overflow:hidden; overscroll-behavior:none; }
+    main{ padding-top:0; }
+    footer{ display:none; }
+    .deck{ position:relative; height:100svh; }
+    .stage{ position:relative; height:100svh; overflow:hidden; }
+    .stage > .panel{
+      position:absolute; inset:0; min-height:0;
+      padding-block:calc(120px + clamp(1rem, 3vh, 2.5rem)) clamp(2rem, 5vh, 4rem);
+      opacity:0; visibility:hidden; z-index:1; pointer-events:none;
+      transform:translateX(80px);
+      /* leaving: a quick ease-in slide out (same as the Design page exit) */
+      transition:opacity .26s cubic-bezier(.55,0,.75,.2), transform .26s cubic-bezier(.55,0,.75,.2), visibility 0s linear .26s;
+    }
+    .stage > .panel.to-left{ transform:translateX(-80px); }
+    .stage > .panel.active{
+      opacity:1; visibility:visible; z-index:2; pointer-events:auto; transform:none;
+      /* arriving: starts just as the old panel clears, then settles fast */
+      transition:opacity .5s cubic-bezier(.16,.84,.44,1) .1s, transform .5s cubic-bezier(.16,.84,.44,1) .1s, visibility 0s;
+    }
+    /* the panel moves as one piece here, so its parts don't stagger */
+    .stage > .panel .reveal{ opacity:1; transform:none; transition:none; }
+    .stage > .hero{ padding-top:calc(120px + 1rem); }
+    .stage > .cta{ min-height:0; }
+
+    /* page indicator: three short ticks down the right edge, the current
+       one longer and orange; click one to jump straight to that panel */
+    .pager{
+      display:flex; flex-direction:column; gap:.35rem;
+      position:fixed; z-index:30; top:50%; transform:translateY(-50%);
+      right:clamp(1rem, calc((var(--wrap-pad) - 2rem) / 2), 5rem);
+    }
+    .pager button{
+      display:flex; align-items:center; justify-content:flex-end; gap:.6rem;
+      background:none; border:0; padding:.35rem 0; cursor:pointer;
+      font:inherit; font-size:.7rem; font-weight:600; letter-spacing:.06em;
+      font-variant-numeric:tabular-nums; color:var(--muted);
+    }
+    .pager button span{ display:none; } /* ticks only, no numbers */
+    .pager button::after{
+      content:''; width:14px; height:2px; background:currentColor; opacity:.45;
+      transition:width .3s cubic-bezier(.16,.84,.44,1), opacity .2s ease, background-color .2s ease;
+    }
+    .pager button:hover span, .pager button[aria-current="true"] span{ opacity:1; }
+    .pager button:hover{ color:var(--red); }
+    .pager button:hover::after{ opacity:1; }
+    .pager button[aria-current="true"]{ color:var(--red); }
+    .pager button[aria-current="true"]::after{ width:28px; opacity:1; }
+    .pager button:focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
+  }
+
+  /* 1. Hero: the statement, large and bold, with How it works along the
+     bottom of the panel */
+  .hero{ justify-content:flex-end; padding-top:clamp(1.5rem, 3vw, 2.5rem); }
+  .hero h1{
+    margin:auto 0; max-width:13ch; text-wrap:balance;
+    font-size:clamp(2.75rem, min(1rem + 5.6vw, 10.8vh), 7rem); font-weight:700;
+    letter-spacing:-0.02em; line-height:.98; color:var(--heading-grey);
+  }
+  .steps-band{ padding-top:clamp(1.5rem, min(5vw, 6vh), 4rem); }
+  .steps{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+  .step{ border-top:1px solid var(--rule); padding-top:1.25rem; }
+  .step .num{ font-size:.85rem; }
+  .step h2{
+    margin:0 0 .5rem; font-size:1.15rem; font-weight:600; letter-spacing:-0.01em;
+    line-height:1.2; color:var(--red);
+  }
+  .step p{ font-size:.95rem; line-height:1.5; color:var(--muted); max-width:30ch; }
+  /* four steps across a narrower screen: a touch smaller so they stay short */
+  @media (min-width:701px) and (max-width:1050px){ .step h2{ font-size:1.05rem; } .step p{ font-size:.875rem; } }
+
+  /* 2. Process index: a portrait 3:4 photo on the right sets the height,
+     and the six rows share that height evenly, so the first and
+     last rules line up with the photo's top and bottom edges. Hovering a
+     row swaps the photo and the details under it. */
+  .index-body{
+    display:grid; grid-template-columns:minmax(0, 1fr) minmax(17rem, 35%);
+    gap:clamp(2rem, 4vw, 3.5rem); align-items:stretch;
+  }
+  .rows{
+    list-style:none; margin:0; padding:0; border-bottom:1px solid var(--rule);
+    display:grid; grid-template-rows:repeat(6, 1fr);
+  }
+  .row{
+    display:grid; grid-template-columns:minmax(0, 1fr);
+    align-content:center;
+    border-top:1px solid var(--rule); padding-block:.45rem;
+    cursor:default; outline:none;
+  }
+  .row h3{
+    margin:0; font-size:clamp(1.25rem, .9rem + .75vw, 1.6rem); font-weight:500;
+    letter-spacing:-0.015em; line-height:1.15; color:var(--text-80);
+    transition:color .2s ease;
+  }
+  .row.on h3{ color:var(--red); }
+  .row:focus-visible{ outline:2px solid var(--red); outline-offset:4px; }
+  /* each row opens its process page: the name is the link, stretched over
+     the whole row so anywhere on it can be clicked */
+  .row{ position:relative; cursor:pointer; }
+  .row-link{ color:inherit; text-decoration:none; outline:none; }
+  .row-link::after{ content:''; position:absolute; inset:0; }
+  .row:has(.row-link:focus-visible){ outline:2px solid var(--red); outline-offset:4px; }
+  .row .desc{ display:none; }
+  .specs{
+    display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; margin:.45rem 0 0; padding:0;
+  }
+  .specs div{ display:flex; gap:.5rem; align-items:baseline; }
+  .specs dt{ font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); opacity:.8; }
+  .specs dd{ margin:0; font-size:.92rem; color:var(--text-80); }
+  .specs .mat{ display:none; } /* shown under the photo instead */
+  .row-media{ display:none; }
+
+  /* photo and caption together run from the first rule to the last; the
+     caption has a fixed height so hovering never changes the layout */
+  .preview{ position:relative; display:flex; flex-direction:column; justify-content:space-between; min-height:0; }
+  .shots{ position:relative; aspect-ratio:3/4; flex:0 0 auto; overflow:hidden; background:var(--line); }
+  /* The pane usually sits on a fractional pixel. Each photo keeps its own
+     compositing layer all the time, so a cross-fade doesn't promote it to a
+     pixel-snapped layer and then repaint it back at the fractional offset,
+     which nudged the photo up and down by a pixel on every hover. */
+  .shots{ transform:translateZ(0); }
+  .shots > *{ position:absolute; inset:0; opacity:0; transition:opacity .35s ease; will-change:opacity; backface-visibility:hidden; }
+  .shots > .on{ opacity:1; }
+  .shots img{ width:100%; height:100%; object-fit:cover; }
+  .shots .no-photo{ display:flex; align-items:center; justify-content:center; }
+  .placeholder-label{ color:var(--muted); font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; }
+  /* hangs just below the photo, so the photo itself spans first rule to last */
+  .preview-caption{ flex:0 0 auto; height:7.25rem; overflow:hidden; padding-top:.9rem; }
+  .preview-caption .label{
+    font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text-80);
+  }
+  .preview-caption p{ margin-top:.3rem; font-size:.95rem; line-height:1.45; color:var(--muted); text-wrap:pretty; }
+  .preview-caption .mat-line{ margin-top:.45rem; font-size:.88rem; color:var(--text-80); }
+  .preview-caption .mat-line .k{
+    margin-right:.5rem; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); opacity:.8;
+  }
+
+  /* the caption sits plainly under the photo, lined up with its left edge */
+  .preview .shots{ flex:1 0 auto; }
+  .preview .preview-caption{ padding:.9rem 0 0; height:7.25rem; }
+  .preview-caption .label{ color:var(--red); } /* process name in orange */
+
+  /* 3. Quote prompt: centred in its own panel, which leaves room for the
+     footer below it on the same screen */
+  .cta{
+    min-height:calc(100svh - 120px - 8rem);
+    align-items:center; text-align:center; gap:0;
+  }
+  .cta h2{
+    margin:0; font-size:clamp(2.2rem, 1.1rem + 3.6vw, 4.75rem); font-weight:600;
+    letter-spacing:-0.015em; line-height:1.03; color:var(--heading-grey); text-wrap:balance;
+  }
+  /* a sliver of space after the r in "part" so it doesn't touch the t */
+  .kern-r{ letter-spacing:.015em; }
+  .cta p{ margin:1rem auto 2rem; font-size:1.05rem; color:var(--muted); max-width:44ch; text-wrap:balance; }
+  /* .btn is styled in styles.css with the site-wide buttons */
+
+  /* tablets and phones: steps stack, the photo pane goes away and each
+     row carries its own photo above its name */
+  @media (max-width:900px){
+    .index-body{ grid-template-columns:1fr; }
+    .preview, .preview-caption{ display:none; }
+    .rows{ display:block; }
+    .specs .mat{ display:flex; }
+    .row{ padding-block:1.4rem 1.5rem; }
+    .row h3{ font-size:1.5rem; }
+    .row .desc{ display:block; margin-top:.45rem; font-size:.95rem; line-height:1.5; color:var(--muted); }
+    .row-media{
+      display:block; grid-column:1 / -1; aspect-ratio:16/10; overflow:hidden;
+      background:var(--line); margin-bottom:1.25rem; position:relative;
+    }
+    .row-media img{ width:100%; height:100%; object-fit:cover; }
+    .row-media.no-photo{ display:flex; align-items:center; justify-content:center; }
+  }
+  @media (max-width:700px){
+    .steps{ grid-template-columns:1fr; gap:1.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Ross + Doell home">
+      <svg viewBox="122 38 96 42" role="img" aria-hidden="true">
+        <path fill-rule="evenodd" d="M 212.31 42.16 L 205.78 47.99 L 205.78 53.48 L 178.71 53.48 L 178.71 75.14 L 198.56 75.14 L 205.78 69.69 L 205.78 75.14 L 212.31 75.14 Z M 185.32 58.95 L 205.78 58.95 L 205.78 69.69 L 185.32 69.69 Z M 126.00 53.48 L 126.00 75.14 L 132.61 75.14 L 132.61 58.95 L 146.31 58.95 L 153.52 53.48 Z M 159.44 55.66 L 159.44 62.22 L 152.02 62.22 L 152.02 66.78 L 159.44 66.78 C 159.44 66.78 159.45 72.35 159.45 72.96 L 164.80 72.96 C 164.80 72.35 164.79 66.78 164.79 66.78 L 172.23 66.78 L 172.23 62.22 L 164.79 62.22 L 164.79 55.66 Z"/>
+      </svg>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="design.html" data-label="Design">Design</a>
+      <a href="manufacturing.html" class="current" data-label="Manufacturing">Manufacturing</a>
+      <a href="journal.html" data-label="Journal">Journal</a>
+      <a href="about.html" data-label="About">About</a>
+      <a href="contact.html" data-label="Contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" hidden>
+  <button class="mobile-nav-close" id="mobile-nav-close" type="button" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <nav class="mobile-nav-links" aria-label="Primary"></nav>
+</div>
+
+<main>
+  <div class="wrap">
+  <div class="deck" id="deck">
+  <nav class="pager" aria-label="Sections">
+    <button type="button" data-go="0"><span>01</span><b class="news-label">Overview</b></button>
+    <button type="button" data-go="1"><span>02</span><b class="news-label">Processes</b></button>
+    <button type="button" data-go="2"><span>03</span><b class="news-label">Get a quote</b></button>
+  </nav>
+  <div class="stage">
+    <section class="panel hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">The right process is pa<span class="kern-r">r</span>t of the design.</h1>
+
+      <div class="steps-band">
+      <ol class="steps">
+        <li class="step">
+          <h2>Design here</h2>
+          <p>We engineer the product in Toronto, with manufacturing in mind from the first sketch.</p>
+        </li>
+        <li class="step">
+          <h2>Build there</h2>
+          <p>We know the factories behind the world's products, and which ones deserve yours.</p>
+        </li>
+        <li class="step">
+          <h2>Inspect and deliver</h2>
+          <p>Parts are checked against spec before they ship, with one point of contact throughout.</p>
+        </li>
+        <li class="step">
+          <h2>Already designed?</h2>
+          <p>Bring us a working design. We'll tweak it for manufacturing and take it through production.</p>
+        </li>
+      </ol>
+      </div>
+    </section>
+
+    <section class="panel index" aria-label="Processes">
+      <div class="index-body">
+        <ol class="rows">
+          <li class="row on" data-i="0">
+            <div class="row-media"><img src="images/cards/prototyping.webp" alt="" loading="lazy" style="object-position:50% 42%;"></div>
+            <div>
+              <h3><a class="row-link" href="prototyping.html">Prototyping</a></h3>
+              <p class="desc">Rapid prototypes to test fit, form and function before committing to tooling.</p>
+              <dl class="specs">
+                <div><dt>Qty</dt><dd>1–25</dd></div>
+                <div><dt>Lead time</dt><dd>3–7 days</dd></div>
+                <div class="mat"><dt>Materials</dt><dd>Resin, nylon, ABS-like</dd></div>
+              </dl>
+            </div>
+          </li>
+          <li class="row" data-i="1">
+            <div class="row-media"><img src="images/cards/injection-moulding.webp" alt="" loading="lazy" style="object-position:94% 50%;"></div>
+            <div>
+              <h3><a class="row-link" href="injection-moulding.html">Injection Moulding</a></h3>
+              <p class="desc">Precision tooling and moulding for consistent parts at production volume.</p>
+              <dl class="specs">
+                <div><dt>Qty</dt><dd>1,000–100,000+</dd></div>
+                <div><dt>Tooling</dt><dd>4–8 weeks</dd></div>
+                <div class="mat"><dt>Materials</dt><dd>ABS, PC, PP, nylon</dd></div>
+              </dl>
+            </div>
+          </li>
+          <li class="row" data-i="2">
+            <div class="row-media"><img src="images/cards/cnc-machining.webp" alt="" loading="lazy" style="object-position:54% 50%;"></div>
+            <div>
+              <h3><a class="row-link" href="cnc-machining.html">CNC Machining</a></h3>
+              <p class="desc">Machined parts held to tight tolerances, from one-offs to production runs.</p>
+              <dl class="specs">
+                <div><dt>Qty</dt><dd>1–5,000</dd></div>
+                <div><dt>Lead time</dt><dd>1–3 weeks</dd></div>
+                <div class="mat"><dt>Materials</dt><dd>Aluminum, steel, acetal</dd></div>
+              </dl>
+            </div>
+          </li>
+          <li class="row" data-i="3">
+            <div class="row-media"><img src="images/cards/3d-printing.webp" alt="" loading="lazy" style="object-position:50% 45%;"></div>
+            <div>
+              <h3><a class="row-link" href="3d-printing.html">3D Printing</a></h3>
+              <p class="desc">Additive manufacturing for complex shapes, short runs and fast iteration.</p>
+              <dl class="specs">
+                <div><dt>Qty</dt><dd>1–500</dd></div>
+                <div><dt>Lead time</dt><dd>2–5 days</dd></div>
+                <div class="mat"><dt>Materials</dt><dd>PLA, PETG, nylon, TPU</dd></div>
+              </dl>
+            </div>
+          </li>
+          <li class="row" data-i="4">
+            <div class="row-media"><img src="images/cards/wiring.webp" alt="" loading="lazy" style="object-position:46% 50%;"></div>
+            <div>
+              <h3><a class="row-link" href="wiring.html">Wiring</a></h3>
+              <p class="desc">Custom wire made to your spec, built into tested harnesses and cables.</p>
+              <dl class="specs">
+                <div><dt>Qty</dt><dd>50–50,000</dd></div>
+                <div><dt>Lead time</dt><dd>3–6 weeks</dd></div>
+                <div class="mat"><dt>Builds</dt><dd>Custom wire, harnesses, cables</dd></div>
+              </dl>
+            </div>
+          </li>
+          <li class="row" data-i="5">
+            <div class="row-media"><img src="images/cards/sheet-metal.webp" alt="" loading="lazy" style="object-position:50% 45%;"></div>
+            <div>
+              <h3><a class="row-link" href="sheet-metal.html">Sheet Metal</a></h3>
+              <p class="desc">Cut, bent and finished sheet metal for enclosures, brackets and chassis.</p>
+              <dl class="specs">
+                <div><dt>Qty</dt><dd>10–100,000+</dd></div>
+                <div><dt>Lead time</dt><dd>2–4 weeks</dd></div>
+                <div class="mat"><dt>Materials</dt><dd>Steel, stainless, aluminum</dd></div>
+              </dl>
+            </div>
+          </li>
+        </ol>
+
+        <div class="preview">
+          <div class="shots" aria-hidden="true">
+            <img class="on" src="images/cards/prototyping.webp" alt="" style="object-position:50% 42%;">
+            <img src="images/cards/injection-moulding.webp" alt="" style="object-position:94% 50%;">
+            <img src="images/cards/cnc-machining.webp" alt="" style="object-position:54% 50%;">
+            <img src="images/cards/3d-printing.webp" alt="" style="object-position:50% 45%;">
+            <img src="images/cards/wiring.webp" alt="" style="object-position:46% 50%;">
+            <img src="images/cards/sheet-metal.webp" alt="" style="object-position:50% 45%;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Have a pa<span class="kern-r">r</span>t in mind?</h2>
+      <p>Send us a drawing, a sketch or just an idea, and we'll recommend the right process.</p>
+      <a class="btn" href="contact.html">Get a quote</a>
+    </section>
+  </div>
+  </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-news">
+      <form class="news-form" id="news-form" novalidate>
+        <label class="news-label" for="news-email">Sign up for our newsletter</label>
+        <input class="news-input" id="news-email" name="email" type="email" autocomplete="email" placeholder="Sign up for our newsletter" required>
+        <button class="news-submit" type="submit">Submit</button>
+      </form>
+      <p class="news-status" id="news-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="foot-meta">
+      Toronto, Ontario<br>
+      © 2001–2026 Ross + Doell Inc. — <a href="legal.html">Legal</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Panels. On large screens (deck mode) the page doesn't scroll: one panel
+// shows at a time, and the wheel/trackpad, arrow keys, a swipe or the page
+// indicator step between them with a sideways slide. On phones and short
+// screens the panels stack normally and each one's contents slide in the
+// first time it scrolls into view.
+(function(){
+  var pagerBtns = Array.prototype.slice.call(document.querySelectorAll('.pager button'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var deckMode = window.matchMedia('(min-width:901px) and (min-height:620px) and (prefers-reduced-motion:no-preference)');
+  var parts = '.hero h1, .steps-band .eyebrow, .step, .index > .eyebrow, .rows, .preview, .cta h2, .cta p, .cta .btn';
+  var cur = -1;
+
+  panels.forEach(function(p){
+    p.querySelectorAll(parts).forEach(function(el, n){
+      el.classList.add('reveal');
+      el.style.setProperty('--d', n);
+    });
+  });
+
+  // adds "in" a frame later, so the fade-up transition actually plays
+  function playIn(p){
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ p.classList.add('in'); }); });
+    setTimeout(function(){ p.classList.add('in'); }, 60);
+  }
+
+  // Which way a step slides: going down, the next panel comes in from the
+  // right (the old one leaves to the left); going up, it comes back in
+  // from the left.
+  function fromRight(from, to){
+    return from < 0 || to > from;
+  }
+
+  function show(i){
+    if(i === cur) return;
+    var right = fromRight(cur, i);
+    var old = panels[cur];
+    // the old panel leaves on the side opposite the one the new arrives from
+    if(old){
+      old.classList.toggle('to-left', right);
+      old.classList.remove('active');
+    }
+    cur = i;
+    var p = panels[i];
+    p.style.transition = 'none';
+    p.style.transform = 'translateX(' + (right ? 80 : -80) + 'px)';
+    p.classList.remove('in', 'to-left');
+    void p.offsetWidth;
+    p.style.transition = '';
+    p.style.transform = '';
+    p.classList.add('active');
+    playIn(p);
+    pagerBtns.forEach(function(b, n){ b.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+  }
+
+  // --- deck input: one step per gesture ---
+  var LOCK = 520; // ms a slide needs before the next one starts
+  // One swipe = one panel, and every real swipe counts.
+  // A trackpad swipe keeps sending wheel events after your fingers lift
+  // (momentum), with each one smaller than the last. After a step, that
+  // coasting stream is ignored, but a new swipe is recognised as soon as
+  // it starts, even mid-coast: the input pauses, speeds back up, or turns
+  // around. A swipe that lands while a slide is still playing is queued
+  // and plays the moment the slide is done, so nothing gets swallowed.
+  var lockedUntil = 0, pending = 0, pendingTimer = null;
+  function step(dir){
+    var next = Math.max(0, Math.min(panels.length - 1, cur + dir));
+    if(next === cur) return;
+    lockedUntil = Date.now() + LOCK;
+    show(next);
+  }
+  function request(dir){
+    var wait = lockedUntil - Date.now();
+    if(wait <= 0){ pending = 0; step(dir); return; }
+    pending = dir; // keep only the latest request
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(function(){
+      var d = pending; pending = 0;
+      if(d) step(d);
+    }, wait);
+  }
+
+  var lastWheel = 0, wheelSum = 0;
+  var coasting = false, coastDir = 0, stepAt = 0, peak = 0, decaying = false, hist = [];
+  function avg(a){ var s = 0; for(var k = 0; k < a.length; k++) s += a[k]; return a.length ? s / a.length : 0; }
+
+  window.addEventListener('wheel', function(e){
+    if(!deckMode.matches) return;
+    e.preventDefault();
+    var now = Date.now();
+    var gap = now - lastWheel;
+    lastWheel = now;
+    var a = Math.abs(e.deltaY);
+    var sign = e.deltaY > 0 ? 1 : -1;
+    if(!a) return;
+
+    if(coasting){
+      var fresh = false;
+      if(gap > 120) fresh = true; // a pause in the input: a new swipe
+      else {
+        hist.push(a); if(hist.length > 10) hist.shift();
+        if(!decaying){
+          // wait for the swipe that caused the step to peak and start
+          // slowing before looking for a new one
+          peak = Math.max(peak, a);
+          if(a < peak * 0.7) decaying = true;
+        } else if(now - stepAt > 250 && hist.length >= 6){
+          var recent = avg(hist.slice(-3)), before = avg(hist.slice(-8, -3));
+          if(recent > before * 1.5 && recent > 6) fresh = true; // sped back up
+        }
+        if(sign !== coastDir && a > 6 && now - stepAt > 200) fresh = true; // turned around
+      }
+      if(!fresh) return;
+      coasting = false;
+      wheelSum = 0;
+    } else if(gap > 120){
+      wheelSum = 0;
+    }
+
+    wheelSum += e.deltaY;
+    if(Math.abs(wheelSum) > 30){
+      var dir = wheelSum > 0 ? 1 : -1;
+      wheelSum = 0;
+      coasting = true; coastDir = dir; stepAt = now; peak = a; decaying = false; hist = [a];
+      request(dir);
+    }
+  }, { passive:false });
+  window.addEventListener('keydown', function(e){
+    if(!deckMode.matches) return;
+    var t = e.target;
+    if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    var k = e.key, dir = 0;
+    if(k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) dir = 1;
+    else if(k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) dir = -1;
+    else if(k === 'Home'){ e.preventDefault(); show(0); return; }
+    else if(k === 'End'){ e.preventDefault(); show(panels.length - 1); return; }
+    if(!dir) return;
+    e.preventDefault();
+    request(dir);
+  });
+  var touchY = null;
+  window.addEventListener('touchstart', function(e){
+    if(deckMode.matches && e.touches.length === 1) touchY = e.touches[0].clientY;
+  }, { passive:true });
+  window.addEventListener('touchmove', function(e){
+    if(deckMode.matches) e.preventDefault();
+  }, { passive:false });
+  window.addEventListener('touchend', function(e){
+    if(!deckMode.matches || touchY === null) return;
+    var dy = touchY - e.changedTouches[0].clientY;
+    touchY = null;
+    if(Math.abs(dy) > 50) request(dy > 0 ? 1 : -1);
+  });
+  pagerBtns.forEach(function(b){
+    b.addEventListener('click', function(){ show(+b.dataset.go); lockedUntil = Date.now() + LOCK; });
+  });
+
+  // --- stacked layout (phones, short screens): slide in when reached ---
+  function reveal(){
+    if(deckMode.matches) return;
+    var h = window.innerHeight;
+    panels.forEach(function(p){
+      if(!p.classList.contains('in') && p.getBoundingClientRect().top < h * 0.8) playIn(p);
+    });
+  }
+  window.addEventListener('scroll', reveal, { passive:true });
+  window.addEventListener('resize', reveal);
+
+  function update(){
+    if(deckMode.matches){ if(cur < 0) show(0); }
+    else reveal();
+  }
+  function onModeChange(){
+    cur = -1;
+    panels.forEach(function(p){ p.classList.remove('active', 'in', 'to-left'); });
+    window.scrollTo(0, 0);
+    update();
+  }
+  if(deckMode.addEventListener) deckMode.addEventListener('change', onModeChange);
+  else if(deckMode.addListener) deckMode.addListener(onModeChange);
+  update();
+})();
+
+// hovering or focusing a row shows its photo in the pane and marks its name orange (no caption: kept minimal)
+(function(){
+  var rows = document.querySelectorAll('.row');
+  var shots = document.querySelectorAll('.shots > *');
+  function show(i){
+    rows.forEach(function(r, n){ r.classList.toggle('on', n === i); });
+    shots.forEach(function(s, n){ s.classList.toggle('on', n === i); });
+  }
+  rows.forEach(function(r, i){
+    r.addEventListener('mouseenter', function(){ show(i); });
+    r.addEventListener('focusin', function(){ show(i); });
+  });
+})();
+</script>
+<script src="header-scroll.js"></script>
+<script src="mobile-menu.js"></script>
+<script src="newsletter.js"></script>
+</body>
+</html>

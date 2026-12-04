@@ -41,6 +41,9 @@
 }
 
 *{box-sizing:border-box;}
+/* every page reserves the scrollbar's space, scrolling or not, so the
+   header doesn't shift sideways between pages */
+html{ scrollbar-gutter:stable; }
 body{
   margin:0;
   background:var(--paper);
@@ -80,6 +83,13 @@ nav.links a{
 }
 nav.links a:hover{ color:var(--red); }
 nav.links a.current{ font-weight:700; color:var(--red); border-bottom-color:currentColor; }
+/* each link is as wide as its bold version, so marking one as current
+   doesn't push its neighbours over; the hidden bold copy only sets the width */
+nav.links a{ display:inline-flex; flex-direction:column; align-items:center; }
+nav.links a::after{
+  content:attr(data-label); content:attr(data-label) / "";
+  font-weight:700; height:0; overflow:hidden; visibility:hidden; pointer-events:none;
+}
 
 /* hamburger toggle — hidden until the links row no longer has room */
 .menu-toggle{
@@ -110,8 +120,11 @@ nav.links a.current{ font-weight:700; color:var(--red); border-bottom-color:curr
 }
 .mobile-nav-links a:hover, .mobile-nav-links a.current{ opacity:1; text-decoration:underline; text-underline-offset:8px; }
 .mobile-nav-links a:hover{ transform:translateX(10px); }
+.mobile-nav:focus{ outline:none; }
+.mobile-nav-links a:focus{ outline:none; }
+.mobile-nav-links a:focus-visible, .mobile-nav-close:focus-visible{ outline:2px solid #fff; outline-offset:6px; }
 
-@media (max-width:560px){
+@media (max-width:900px){
   nav.links{ display:none; }
   .menu-toggle{ display:flex; }
 }
@@ -157,6 +170,29 @@ footer{ background:var(--red); padding-block:2.5rem; color:#fff; flex:0 0 auto; 
   .foot-meta{ text-align:left; margin-left:0; }
   .news-status{ position:static; }
 }
+
+/* buttons: the same family as the Featured / All work switch on the Design
+   page. A square block in light warm grey with the switch's soft shadow
+   and company-orange bold text. Used by every single button on the site
+   (View all work, Send, Get a quote). */
+:root{
+  --btn-bg:#ECEAE9; --btn-bg-hover:#E3E0DF; --btn-shadow:0 8px 24px rgba(35,31,32,.1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --btn-bg:#F2F1F1; --btn-bg-hover:#E7E4E3; --btn-shadow:0 8px 24px rgba(0,0,0,.4); }
+}
+:root[data-theme="dark"]{ --btn-bg:#F2F1F1; --btn-bg-hover:#E7E4E3; --btn-shadow:0 8px 24px rgba(0,0,0,.4); }
+.btn, .btn-primary, .form-submit{
+  position:relative; display:inline-block;
+  background:var(--btn-bg); color:var(--red); box-shadow:var(--btn-shadow);
+  border:0; border-radius:0; text-decoration:none; text-align:center; white-space:nowrap;
+  font:inherit; font-size:.92rem; font-weight:700; letter-spacing:.01em; line-height:1.5;
+  padding:.85rem 1.6rem .95rem; cursor:pointer;
+  transition:background-color .2s ease;
+}
+.btn:hover, .btn-primary:hover, .form-submit:hover{ background:var(--btn-bg-hover); }
+.btn:focus-visible, .btn-primary:focus-visible, .form-submit:focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
+.btn:disabled, .form-submit:disabled{ opacity:.55; cursor:default; }
 
 @media (prefers-reduced-motion: reduce){
   *{ transition:none !important; animation-duration:0.01ms !important; animation-iteration-count:1 !important; }

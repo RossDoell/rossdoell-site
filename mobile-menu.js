@@ -19,8 +19,10 @@
     panel.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
-    var first = panelLinks.querySelector('a');
-    if(first){ first.focus(); }
+    // focus the menu itself, not its first link, so a tap doesn't draw a
+    // focus ring around "Design"; Tab still moves straight into the links
+    panel.setAttribute('tabindex', '-1');
+    panel.focus({ preventScroll:true });
     document.addEventListener('keydown', onKeydown);
   }
 
@@ -46,7 +48,7 @@
   // if a resize carries the viewport back past the breakpoint while the
   // overlay is open (e.g. rotating a tablet, or a desktop window growing),
   // close it rather than leaving it stuck open over the now-roomy header
-  var mq = window.matchMedia('(max-width:560px)');
+  var mq = window.matchMedia('(max-width:900px)');
   function handleBreakpointChange(e){ if(!e.matches){ close(); } }
   if(mq.addEventListener){ mq.addEventListener('change', handleBreakpointChange); }
   else if(mq.addListener){ mq.addListener(handleBreakpointChange); }

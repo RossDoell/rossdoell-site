@@ -1,3 +1,95 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script type="application/ld+json" data-site-ld>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://rossdoell.com/#org",
+   "name": "Ross + Doell",
+   "legalName": "Ross + Doell Inc.",
+   "alternateName": "Ross and Doell",
+   "url": "https://rossdoell.com/",
+   "logo": "https://rossdoell.com/images/shared/logo.png",
+   "image": "https://rossdoell.com/images/shared/og-image.jpg",
+   "description": "Toronto product design and manufacturing company, founded in 2001. Clients hire it for design, for manufacturing through its vetted network of partners across Canada and China, for both together, or for DFM review of a working design that it then takes into production.",
+   "foundingDate": "2001",
+   "foundingLocation": {
+    "@type": "Place",
+    "name": "Toronto, Ontario, Canada"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Toronto",
+    "addressRegion": "ON",
+    "addressCountry": "CA"
+   },
+   "areaServed": [
+    "CA",
+    "US"
+   ],
+   "makesOffer": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Design",
+      "description": "We take an idea to a design that’s ready to build."
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Manufacturing",
+      "description": "We source, build and ship a design you already have."
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Design + manufacturing",
+      "description": "One team, from sketch to shipping container."
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "DFM for working designs",
+      "description": "We review your design for manufacturing, fix what would cost you at tooling and take it into production."
+     }
+    }
+   ],
+   "knowsAbout": [
+    "Industrial design",
+    "Product design",
+    "Design for manufacturing",
+    "Prototyping",
+    "Injection moulding",
+    "CNC machining",
+    "3D printing",
+    "Sheet metal fabrication",
+    "Wire harnesses and cable assemblies",
+    "Manufacturing management",
+    "Supplier vetting",
+    "Quality control"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://rossdoell.com/#website",
+   "name": "Ross + Doell",
+   "url": "https://rossdoell.com/",
+   "publisher": {
+    "@id": "https://rossdoell.com/#org"
+   },
+   "inLanguage": "en-CA"
+  }
+ ]
+}
+</script>
+</head><body>
 <!doctype html>
 <html lang="en">
 <head>
@@ -14,80 +106,74 @@
 <meta property="og:title" content="Ross + Doell">
 <meta property="og:description" content="Product design and manufacturing, from one studio.">
 <meta property="og:url" content="https://rossdoell.com/">
-<meta property="og:image" content="https://rossdoell.com/images/og-image.jpg">
+<meta property="og:image" content="https://rossdoell.com/images/shared/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Toronto skyline with the words Design it here. Build it there.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+<link rel="stylesheet" href="styles.css">
 <style>
   /* Pre-launch homepage is just the header and the hero: the page is locked
-     to the viewport so there's nothing to scroll to, and the hero fills it
-     full-bleed under the translucent header. */
+     to the viewport so there's nothing to scroll to. The header is
+     transparent here, floating the logo and menu over the photo, which runs
+     full-bleed to the top of the screen. */
   html, body{ height:100%; overflow:hidden; }
   main{ padding-top:0; }
+
+  header{ background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  nav.links a{ color:#fff; }
+  nav.links a:hover{ color:var(--red); }
+  .menu-toggle span{ background:#fff; }
+  .menu-toggle:hover span{ background:var(--red); }
+
   .hero-pin{
-    /* starts below the header (rather than running under it) so the top of
-       the photo, and the CN Tower's tip, is never hidden behind it */
-    position:fixed; inset:var(--header-h) 0 0 0; z-index:1; overflow:hidden;
-    display:flex; align-items:flex-end;
-    background:var(--line);
+    position:fixed; inset:0; z-index:1; overflow:hidden;
+    background:#555;
   }
+  /* sized and positioned by the script below so the lake's waterline sits
+     mid-screen whenever the window's shape allows it, and the CN Tower stays
+     about 31% across at any width */
   .hero-pin-img{
-    position:absolute; inset:0; width:100%; height:100%;
-    object-fit:cover; display:block;
-    /* keeps the CN Tower in frame at any window shape. Horizontally, it
-       sits ~31% across the photo, so anchoring the crop at 31% pins it to
-       the same spot on screen however narrow the window gets. Vertically,
-       the photo's scaled height is 58.68vw (2800x1643) and the tower's tip
-       is ~16.6% down it: when a wide, short window has to crop height, the
-       crop comes off the bottom (lake) first and never takes more than 12%
-       (7.04vw) off the top, so the tip always clears the edge. */
-    object-position:31% calc(-1 * min(max(0px, 58.68vw - (100vh - var(--header-h))), 7.04vw));
+    position:absolute; left:0; top:0; width:100%; height:100%; max-width:none;
+    object-fit:cover; object-position:31% 60%; display:block;
     filter:grayscale(100%);
   }
-  /* two soft gradients, not a flat block — one fading up from the bottom
-     edge, one fading in from the left — so the darkest patch sits exactly
-     behind the headline (bottom-left, over the lake) while the skyline and
-     sky above stay unobscured as a photo in their own right */
+  /* a soft shade at the top keeps the white menu readable over the sky; a
+     darker band through the middle carries the headline over the lit
+     skyline and its reflection */
+  .hero-pin::before{
+    content:''; position:absolute; left:0; right:0; top:0; height:32%; z-index:1;
+    background:linear-gradient(180deg, rgba(8,12,20,.5) 0%, rgba(8,12,20,0) 100%);
+  }
   .hero-pin::after{
-    content:''; position:absolute; inset:0;
-    background:
-      linear-gradient(0deg, rgba(8,12,20,.62) 0%, rgba(8,12,20,.3) 32%, rgba(8,12,20,0) 58%),
-      linear-gradient(100deg, rgba(8,12,20,.4) 0%, rgba(8,12,20,0) 42%);
+    content:''; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(8,12,20,.15) 0%, rgba(8,12,20,.5) 42%, rgba(8,12,20,.55) 50%, rgba(8,12,20,.5) 58%, rgba(8,12,20,.3) 100%);
   }
-  .hero-pin-text{
-    position:relative; z-index:1;
-    padding-inline:var(--wrap-pad);
-    padding-bottom:clamp(3rem, 6vw, 6rem);
-    flex:0 0 min(88%, 1300px);
-    max-width:min(88%, 1300px);
-  }
-  .hero-pin-text h1{
-    font-size:clamp(3.2rem, 2.08rem + 5.12vw, 7.2rem);
-    font-weight:600; letter-spacing:-0.02em; line-height:1.08;
-    display:flex; flex-direction:column; gap:.05em;
-    color:#fff; margin:0;
-  }
-  .hero-pin-text .line{ display:inline-block; opacity:0; white-space:nowrap; }
-  .hero-pin-text .line-left{ animation:heroSlideLeft 10s cubic-bezier(.16,.84,.44,1) 1.111s forwards; }
-  .hero-pin-text .line-right{ animation:heroSlideRight 10s cubic-bezier(.16,.84,.44,1) 3.889s forwards; }
-  @media (max-width:800px){
-    /* use the full width on smaller screens: the fit script scales the
-       headline to its container, so more room means bigger text */
-    .hero-pin-text{ flex-basis:100%; max-width:100%; padding-bottom:3rem; }
-    .hero-pin::after{
-      background:
-        linear-gradient(0deg, rgba(8,12,20,.68) 0%, rgba(8,12,20,.32) 34%, rgba(8,12,20,0) 60%),
-        linear-gradient(100deg, rgba(8,12,20,.4) 0%, rgba(8,12,20,0) 55%);
-    }
-  }
-  @keyframes heroSlideLeft{ from{ opacity:0; transform:translateX(-70px); } to{ opacity:1; transform:translateX(0); } }
-  @keyframes heroSlideRight{ from{ opacity:0; transform:translateX(70px); } to{ opacity:1; transform:translateX(0); } }
 
+  /* The Reflection: the waterline is the axis. "Design it here." sits on
+     the shore; "Build it there." sits in the water below it, softer and
+     fading downward like a reflection. */
+  .hero-axis{
+    position:absolute; left:0; right:0; top:60%; z-index:2;
+    margin:0; text-align:center; color:#fff;
+    font-weight:500; letter-spacing:-0.02em; line-height:1;
+    font-size:min(7.2rem, calc((100vw - 2 * var(--wrap-pad)) / 6.9));
+  }
+  .hero-axis .line{ position:absolute; left:0; right:0; white-space:nowrap; }
+  .hero-axis .line-here{ bottom:.12em; }
+  .hero-axis .line-there{ top:.12em; }
+  .hero-axis .slogan{ display:inline-block; opacity:0; }
+  .hero-axis .line-there .slogan{
+    -webkit-mask-image:linear-gradient(180deg, #000 20%, rgba(0,0,0,.25) 100%);
+            mask-image:linear-gradient(180deg, #000 20%, rgba(0,0,0,.25) 100%);
+  }
+  .hero-axis .line-here .slogan{ animation:heroSlideLeft 10s cubic-bezier(.16,.84,.44,1) 1.111s forwards; }
+  .hero-axis .line-there .slogan{ animation:heroSlideRightDim 10s cubic-bezier(.16,.84,.44,1) 3.889s forwards; }
+  @keyframes heroSlideLeft{ from{ opacity:0; transform:translateX(-70px); } to{ opacity:1; transform:translateX(0); } }
+  @keyframes heroSlideRightDim{ from{ opacity:0; transform:translateX(70px); } to{ opacity:.62; transform:translateX(0); } }
   </style>
 </head>
 <body>
@@ -100,8 +186,11 @@
       </svg>
     </a>
     <nav class="links" aria-label="Primary">
-      <a href="work.html">Work</a>
-      <a href="contact.html">Contact</a>
+      <a href="design.html" data-label="Design">Design</a>
+      <a href="manufacturing.html" data-label="Manufacturing">Manufacturing</a>
+      <a href="journal.html" data-label="Journal">Journal</a>
+      <a href="about.html" data-label="About">About</a>
+      <a href="contact.html" data-label="Contact">Contact</a>
     </nav>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span><span></span>
@@ -118,51 +207,46 @@
 
 <main>
   <div class="hero-pin">
-    <img class="hero-pin-img" src="images/skyline-full.webp" alt="Toronto skyline at dusk, reflected in the lake" width="2800" height="1643">
-    <div class="hero-pin-text">
-      <h1>
-        <span class="line line-left">Design it here.</span>
-        <span class="line line-right">Build it there.</span>
-      </h1>
-    </div>
+    <img class="hero-pin-img" src="images/shared/skyline.webp" alt="Toronto skyline at dusk, reflected in the lake" width="2800" height="1643">
+    <h1 class="hero-axis">
+      <span class="line line-here"><span class="slogan">Design it here.</span></span>
+      <span class="line line-there"><span class="slogan">Build it there.</span></span>
+    </h1>
   </div>
-
 </main>
 
 <script>
 (function(){
-  var h1 = document.querySelector('.hero-pin-text h1');
-  var lines = document.querySelectorAll('.hero-pin-text .line');
-  if(!h1 || !lines.length) return;
+  var box = document.querySelector('.hero-pin');
+  var img = document.querySelector('.hero-pin-img');
+  var axis = document.querySelector('.hero-axis');
+  if(!box || !img || !axis) return;
+  var IW = 2800, IH = 1643;
+  var TOWER_X = 0.31; // CN Tower, fraction across the photo
+  var WATER_Y = 0.597; // waterline, fraction down the photo
 
-  function fitHero(){
-    h1.style.fontSize = '';
-    var container = h1.parentElement;
-    if(!container) return;
-    var cs = getComputedStyle(container);
-    var available = container.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var baseSize = parseFloat(getComputedStyle(h1).fontSize);
-    var minScale = 1;
-    lines.forEach(function(line){
-      var natural = line.scrollWidth;
-      if(natural > available){
-        var scale = available / natural;
-        if(scale < minScale) minScale = scale;
-      }
-    });
-    if(minScale < 1){
-      h1.style.fontSize = (baseSize * minScale * 0.97) + 'px';
-    }
+  // cover-fit the photo, then shift it so the waterline lands mid-screen
+  // (as far as the photo allows without showing a gap) and the tower holds
+  // ~31% across; the headline then sits on that waterline
+  function frame(){
+    var W = box.clientWidth, H = box.clientHeight;
+    if(!W || !H) return;
+    var s = Math.max(W / IW, H / IH);
+    var w = IW * s, h = IH * s;
+    var x = Math.min(0, Math.max(W - w, W * 0.31 - TOWER_X * w));
+    var y = Math.min(0, Math.max(H - h, H * 0.5 - WATER_Y * h));
+    img.style.objectFit = 'fill';
+    img.style.width = w + 'px'; img.style.height = h + 'px';
+    img.style.left = x + 'px'; img.style.top = y + 'px';
+    axis.style.top = (y + WATER_Y * h) + 'px';
   }
-
-  fitHero();
-  // re-fit once Inter has loaded: measuring with the fallback font first
-  // under-sizes the lines and the headline then overflows on phones
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitHero); }
-  window.addEventListener('resize', fitHero);
+  frame();
+  window.addEventListener('resize', frame);
 })();
 </script>
 
 <script src="mobile-menu.js"></script>
 </body>
 </html>
+
+</body></html>

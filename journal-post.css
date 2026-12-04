@@ -1,0 +1,91 @@
+/* Journal posts: the "centred long read". A title and date over a photo
+   mosaic, then one centred column of text with photos stepping wider
+   between sections. Shared by every post page. */
+
+.lr .eyebrow{ margin:0; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--red); }
+.lr h1{ margin:0; font-size:clamp(2.2rem, 1.2rem + 3.6vw, 4.5rem); font-weight:600; letter-spacing:-0.02em; line-height:1.02; color:var(--text-60); text-wrap:balance; }
+.lr .meta{ margin:0; font-size:.96rem; line-height:1; color:var(--muted); font-variant-numeric:tabular-nums; }
+.lr h2, .lr h3, .lr figure, .lr blockquote, .lr ul, .lr dl, .lr dd{ margin:0; }
+
+/* title row: title left, date flush right on the title's last line */
+.lr-head{ display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; align-items:last baseline;
+  padding-block:clamp(1rem, 3vw, 2.5rem) clamp(.75rem, 1.5vw, 1.25rem); }
+.lr-title{ display:grid; gap:1rem; }
+.lr-title h1{ max-width:16ch; }
+/* titles never run past two lines: long ones are set a step smaller */
+.lr-long .lr-title h1{ max-width:26ch; font-size:clamp(1.75rem, 1rem + 2.8vw, 3.6rem); }
+@media (max-width:360px){ .lr-title h1{ font-size:1.9rem; } .lr-long .lr-title h1{ font-size:1.375rem; } }
+.lr-head .meta{ text-align:right; }
+@media (max-width:1000px){ .lr-head{ grid-template-columns:1fr; align-items:start; } .lr-head .meta{ text-align:left; } }
+
+/* photo mosaic: one large, two small */
+.c-mosaic{ display:grid; grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr; gap:clamp(.5rem, 1.2vw, 1rem); height:clamp(22rem, 62vh, 44rem); }
+.c-mosaic .m{ height:100%; }
+.c-big{ grid-row:1 / 3; }
+.lr-mosaic{ margin-bottom:clamp(3rem, 6vw, 5rem); }
+@media (max-width:860px){
+  .c-mosaic{ height:auto; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; }
+  .c-big{ grid-row:auto; grid-column:1 / 3; aspect-ratio:16/10; }
+  .c-s1, .c-s2{ aspect-ratio:1/1; }
+}
+
+/* media boxes: photos fill; renders sit whole on a fixed light sweep */
+.m{ position:relative; overflow:hidden; max-width:100%; background:var(--line); }
+.m.photo img, .m.photo video{ display:block; width:100%; height:100%; object-fit:cover; }
+.m.studio{ display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(ellipse 60% 60% at 50% 45%, #FFFFFF, rgba(255,255,255,0) 75%), #ECECEE; }
+.m.studio img{ width:auto; height:auto; max-width:84%; max-height:82%; object-fit:contain; }
+.m.plain{ display:flex; align-items:center; justify-content:center; background:#FFFFFF; }
+.m.plain img{ width:auto; height:auto; max-width:90%; max-height:90%; object-fit:contain; }
+.m.drawing{ background:#F4F3F3; padding:clamp(1rem, 3vw, 2.5rem); }
+.lr-svg{ display:block; width:100%; height:auto; }
+.lr figcaption{ margin-top:.6rem; font-size:.82rem; line-height:1.45; color:var(--muted); max-width:44rem; }
+
+/* body: one centred stack */
+.lr-body{ display:grid; justify-items:center; gap:clamp(2.5rem, 5vw, 4rem); }
+.lr-text{ width:100%; max-width:50rem; display:grid; gap:1.3rem; }
+.lr-text p{ margin:0; font-size:clamp(1.075rem, .9rem + .4vw, 1.25rem); line-height:1.7; color:var(--text-60); text-wrap:pretty; }
+.lr-text h2{ font-size:clamp(1.4rem, 1.1rem + .8vw, 2rem); font-weight:600; letter-spacing:-0.015em; line-height:1.2; color:var(--text-60); text-wrap:balance; margin-bottom:-.25rem; }
+.lr-text a{ color:var(--red); text-underline-offset:3px; }
+.lr-media{ width:100%; max-width:60rem; }
+.lr-pair{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(.5rem, 1.2vw, 1rem); }
+.lr-wide .m img, .lr-wide .m video{ object-position:var(--pos); }
+@media (max-width:600px){ .lr-wide .m{ aspect-ratio:16/9 !important; } .lr-pair{ grid-template-columns:1fr; } }
+
+/* pull quote */
+.lr .pull{ margin-block:.5rem; border-top:2px solid var(--red); padding-top:1.1rem; }
+.lr .pull p{ font-size:clamp(1.45rem, 1.1rem + 1.2vw, 2.1rem); line-height:1.2; font-weight:600; letter-spacing:-0.015em; color:var(--red); text-wrap:balance; }
+
+/* takeaways and facts */
+.lr-end{ gap:clamp(2.5rem, 5vw, 4rem); }
+.lr-text .take{ display:grid; gap:1.3rem; }
+.lr-text .take h2{ margin:0 0 -.25rem; }
+.take ul{ list-style:none; padding:0; display:grid; gap:.5rem; }
+.take li{ position:relative; padding-left:1.75rem; font-size:clamp(1.075rem, .9rem + .4vw, 1.25rem); line-height:1.7; color:var(--text-60); }
+.take li::before{ content:''; position:absolute; left:0; top:calc(.85em - 1px); width:.85rem; height:2px; background:var(--red); }
+.facts{ display:grid; border-top:1px solid var(--line); }
+.facts div{ display:grid; grid-template-columns:9rem minmax(0, 1fr); gap:1rem; padding-block:.75rem; border-bottom:1px solid var(--line); align-items:baseline; }
+.facts dt{ font-size:.7rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.facts dd{ font-size:clamp(1rem, .9rem + .25vw, 1.1rem); color:var(--text-60); }
+.facts a{ color:var(--red); text-underline-offset:3px; }
+.facts a:hover{ color:var(--red-deep); }
+@media (max-width:480px){ .facts div{ grid-template-columns:1fr; gap:.25rem; } }
+.lr-cta{ margin:0; }
+
+/* more from the journal: tiles as on the Journal page */
+.related{ margin-top:clamp(4rem, 8vw, 7rem); padding-block:2rem clamp(4rem, 7vw, 6rem); position:relative; }
+.related::before{ content:''; position:absolute; top:0; height:1px; background:var(--line); left:var(--wrap-pad); right:var(--wrap-pad); }
+.related-head{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:1.5rem; }
+.related h2{ margin:0; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.related-head a{ font-size:.92rem; font-weight:500; color:var(--muted); text-decoration:none; }
+.related-head a:hover{ color:var(--red); }
+.related ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(1.25rem, 2.5vw, 2.75rem); }
+.related .post{ display:flex; flex-direction:column; gap:.9rem; text-decoration:none; color:inherit; }
+.related .post:focus-visible{ outline:2px solid var(--red); outline-offset:4px; }
+.related .post-media{ position:relative; overflow:hidden; aspect-ratio:4/5; background:var(--line); }
+.related .post-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; scale:1.02; transition:scale .7s cubic-bezier(.2,.7,.2,1); }
+.related .post:hover .post-media img{ scale:1.06; }
+.related .post-title{ margin:0; font-size:1rem; font-weight:600; line-height:1.3; letter-spacing:-0.01em; color:var(--text-60); text-wrap:balance; transition:color .2s ease; }
+.related .post:hover .post-title{ color:var(--red); }
+.related .post-date{ display:block; margin-top:.3rem; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+@media (max-width:700px){ .related ul{ grid-template-columns:1fr 1fr; } .related li:nth-child(3){ display:none; } }

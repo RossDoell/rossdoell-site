@@ -14,15 +14,15 @@
 <meta property="og:title" content="Contact — Ross + Doell">
 <meta property="og:description" content="Get in touch with Ross + Doell.">
 <meta property="og:url" content="https://rossdoell.com/contact.html">
-<meta property="og:image" content="https://rossdoell.com/images/og-image.jpg">
+<meta property="og:image" content="https://rossdoell.com/images/shared/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Toronto skyline with the words Design it here. Build it there.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+<link rel="stylesheet" href="styles.css">
 <style>
   /* fills the space between header and footer and centres the content in
      it, so a large window shows everything with no scrolling; when the
@@ -67,13 +67,7 @@
   }
   .field textarea{ resize:vertical; min-height:6.5rem; }
   .field input:focus, .field textarea:focus{ outline:none; border-color:var(--red); }
-  .form-submit{
-    margin-top:.5rem; background:var(--red); color:#fff; border:none;
-    padding:.95rem 2rem; font:inherit; font-weight:600; font-size:.95rem;
-    cursor:pointer; transition:background .2s ease;
-  }
-  .form-submit:hover{ background:var(--red-deep); }
-  .form-submit:disabled{ opacity:.55; cursor:default; }
+  .form-submit{ margin-top:.5rem; } /* look comes from the site-wide button in styles.css */
   .form-status{ margin-top:1.25rem; font-size:.95rem; }
   .form-status.error{ color:var(--red); }
   .form-status a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
@@ -90,8 +84,11 @@
       </svg>
     </a>
     <nav class="links" aria-label="Primary">
-      <a href="work.html">Work</a>
-      <a href="contact.html" class="current">Contact</a>
+      <a href="design.html" data-label="Design">Design</a>
+      <a href="manufacturing.html" data-label="Manufacturing">Manufacturing</a>
+      <a href="journal.html" data-label="Journal">Journal</a>
+      <a href="about.html" data-label="About">About</a>
+      <a href="contact.html" class="current" data-label="Contact">Contact</a>
     </nav>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span><span></span>

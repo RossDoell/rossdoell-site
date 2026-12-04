@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Metal — Ross + Doell</title>
+<meta name="description" content="Sheet metal fabrication from Ross + Doell: laser cutting, metal stamping, press brake bending, welding and powder coat or anodized finishes for enclosures, brackets and chassis.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "name": "Sheet Metal",
+ "serviceType": "Sheet Metal",
+ "provider": {
+  "@type": "Organization",
+  "name": "Ross + Doell",
+  "url": "https://rossdoell.com/",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Toronto",
+   "addressRegion": "ON",
+   "addressCountry": "CA"
+  }
+ },
+ "areaServed": [
+  "CA",
+  "US"
+ ],
+ "description": "Sheet metal fabrication for enclosures, brackets and chassis: laser cutting, stamping, bending and finishing, from one-off prototypes to high-volume production. Sheet metal fabrication turns flat sheets of steel, stainless steel or aluminum into finished parts. Blanks are laser cut or stamped, then bent on a press brake, fitted with hardware and joined into enclosures, brackets, panels, frames and chassis.",
+ "hasOfferCatalog": {
+  "@type": "OfferCatalog",
+  "name": "Sheet Metal services",
+  "itemListElement": [
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Laser cutting",
+     "description": "Laser cutting is the first step in sheet metal fabrication: a CNC fibre laser cuts the flat pattern of each part from sheet, with clean edges and accurate holes, slots and cut-outs. It works on steel, stainless steel and aluminum up to about 6 mm thick."
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Metal stamping",
+     "description": "Metal stamping presses sheet metal between a hardened punch and die to cut and form a part in a single stroke. For high-volume brackets, clips, shields and panels, a stamping press makes each part in a second or two, far faster than laser cutting and bending."
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Sheet metal bending and forming",
+     "description": "Sheet metal bending uses a CNC press brake to fold a flat blank along precise lines, forming boxes, channels, brackets and enclosures. Threaded hardware such as PEM nuts, studs and standoffs is pressed in at the same stage."
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Metal finishing",
+     "description": "Metal finishing protects sheet metal parts from corrosion and gives the product its final look. Powder coating comes in almost any colour and texture, anodizing gives aluminum a hard, coloured surface, and zinc or nickel plating protects steel."
+    }
+   }
+  ]
+ }
+}
+</script>
+<link rel="stylesheet" href="project.css">
+<style>
+  /* hero: the resin printer photo fills the panel; the printer's own dark
+     interior runs to the edges, and a shade along the bottom carries the
+     motto in white, like the Circuit Playground case study */
+  .project-hero{
+    position:relative; height:calc(100vh - 120px); min-height:26rem; overflow:hidden;
+    border-top:1px solid var(--line); background:#1b1b1d;
+  }
+  .project-hero img{
+    position:absolute; inset:0; width:100%; height:100%; max-width:none;
+    object-fit:cover; object-position:50% 38%; display:block;
+  }
+  .project-hero::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(to bottom, rgba(15,13,14,0) 45%, rgba(15,13,14,.72) 100%);
+  }
+  .project-motto{
+    position:absolute; inset:0; z-index:1;
+    display:flex; align-items:flex-end; justify-content:center;
+    padding:2rem; padding-bottom:4rem; text-align:center;
+  }
+  .project-motto h1{
+    color:#fff; font-size:clamp(1.5rem, 1.05rem + 2.6vw, 3rem); font-weight:600;
+    letter-spacing:-0.01em; line-height:1.15; max-width:18ch; text-wrap:balance;
+  }
+  .scroll-cue{
+    position:absolute; left:50%; bottom:2rem; z-index:1;
+    transform:translateX(-50%); color:#fff; opacity:.85;
+    animation:scrollCueBob 2s ease-in-out infinite;
+  }
+
+  /* processes still waiting on a hero photo */
+  .project-hero.no-photo{ background:var(--line); display:flex; align-items:center; justify-content:center; }
+  .project-hero.no-photo::after{ display:none; }
+  .project-hero.no-photo .project-motto h1{ color:var(--text-60); }
+  .project-hero.no-photo .scroll-cue{ color:var(--muted); }
+
+  /* 2. Title and info: the process name, a one-line summary, then two
+     columns of reading text and the key figures along the bottom */
+  .info{ padding-block:clamp(4.5rem, 3rem + 4vw, 7.5rem) 0; }
+  .info-head{ padding-bottom:3rem; border-bottom:1px solid var(--line); }
+  .info-head h2{ margin:0; font-size:clamp(2rem, 1.3rem + 2.4vw, 3.4rem); font-weight:700; letter-spacing:-0.03em; line-height:1; color:var(--text-60); }
+  /* the second t sits a hair further from the y so they don't touch, as on V2's Manufacturing headings */
+  .kern-t{ letter-spacing:.015em; }
+  .info-head p{ margin-top:1.4rem; font-size:1.2rem; line-height:1.5; color:var(--text-60); max-width:52ch; }
+  .info-cols{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:2rem clamp(3rem, 6vw, 6rem); padding-top:3.5rem; }
+  .info-cols p{ font-size:1.02rem; line-height:1.7; color:var(--muted); }
+  .info-cols p + p{ margin-top:1.6rem; }
+  .info-cols a{ color:var(--red); text-decoration:none; font-weight:600; }
+  .info-cols a:hover{ text-decoration:underline; text-underline-offset:3px; }
+  .specs{
+    display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:1.25rem 2rem;
+    margin:4.5rem 0 0; padding-block:2.75rem; border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .specs div{ display:flex; flex-direction:column; gap:.55rem; }
+  .specs dt, .row-facts dt{ font-size:.7rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .specs dd{ margin:0; font-size:1.05rem; font-weight:500; color:var(--text-60); }
+
+  /* 3. Kinds of prototype, told as one pinned scene. On desktop the
+     section stays on screen while you scroll through it: one square photo
+     glides from side to side (right, left, right) and the text beside it
+     changes to the next kind each time. Phones get the three as plain
+     stacked rows, each with its own photo. */
+  .types{ position:relative; }
+  .scrolly{ --steps:3; --gap:clamp(2rem, 5vw, 5rem); height:calc(100vh + (var(--steps) - 1) * 85vh); }
+  .scrolly-stage{ position:sticky; top:0; height:100vh; display:flex; flex-direction:column; justify-content:center; container-type:inline-size; }
+  .scrolly-inner{
+    --pw:min(calc(50cqi - var(--gap) / 2), calc(100vh - 17rem));
+    position:relative; width:100cqi; height:var(--pw); margin-top:3rem;
+  }
+  .s-photo{
+    position:absolute; top:0; left:calc(100cqi - var(--pw)); width:var(--pw); height:var(--pw);
+    overflow:hidden; background:var(--line);
+    transition:left .9s cubic-bezier(.65,0,.35,1);
+  }
+  .scrolly-inner[data-side="left"] .s-photo{ left:0; }
+  .s-photo > *{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .5s ease .2s; }
+  .s-photo > .on{ opacity:1; }
+  .no-photo{ display:flex; align-items:center; justify-content:center; background:var(--line); }
+  .placeholder-label{ color:var(--muted); font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; }
+
+  .s-text{
+    position:absolute; top:50%; width:calc(100cqi - var(--pw) - var(--gap)); max-width:34rem;
+    opacity:0; visibility:hidden; transform:translateY(calc(-50% + 14px));
+    transition:opacity .35s ease, transform .35s ease, visibility 0s linear .35s;
+  }
+  .s-text.side-left{ left:0; }
+  .s-text.side-right{ left:calc(var(--pw) + var(--gap)); }
+  .s-text.on{
+    opacity:1; visibility:visible; transform:translateY(-50%);
+    transition:opacity .55s ease .45s, transform .55s cubic-bezier(.16,.84,.44,1) .45s, visibility 0s;
+  }
+  .s-text h3{ margin:0 0 1rem; font-size:clamp(1.5rem, 1.15rem + 1.2vw, 2.2rem); font-weight:700; letter-spacing:-0.02em; line-height:1.1; color:var(--red); }
+  .s-text p{ font-size:1.02rem; line-height:1.7; color:var(--muted); }
+  .s-text p + p{ margin-top:1rem; }
+  .m-photo{ display:none; }
+  .row-facts{ margin:1.75rem 0 0; padding:0; display:grid; gap:.9rem; border-top:1px solid var(--line); padding-top:1.25rem; }
+  .row-facts div{ display:grid; grid-template-columns:7.5rem minmax(0, 1fr); gap:1rem; align-items:baseline; }
+  .row-facts dd{ margin:0; font-size:.95rem; color:var(--text-60); }
+
+  /* phone-only switch for the three kinds, in the site's grey button
+     family: a light grey track with the soft shadow, the chosen tab lifts
+     to white with orange bold text */
+  .m-tabs{
+    display:none; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:3px; padding:3px;
+    background:var(--btn-bg); box-shadow:var(--btn-shadow);
+  }
+  .m-tabs button{
+    font:inherit; font-size:.8rem; font-weight:700; letter-spacing:.01em; line-height:1.2;
+    padding:.8rem .25rem; border:0; border-radius:0; background:transparent; color:#6B6A6D;
+    cursor:pointer; transition:background-color .2s ease, color .2s ease;
+  }
+  .m-tabs button[aria-selected="true"]{ background:#fff; color:var(--red); }
+  .m-tabs button:focus-visible{ outline:2px solid var(--red); outline-offset:2px; }
+  @keyframes tabIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+
+  /* the cards carry two paragraphs and four facts; set a touch tighter on
+     desktop so they fit the pinned view */
+  @media (min-width:801px){
+    .s-text h3{ margin-bottom:.8rem; }
+    .s-text p{ font-size:.98rem; line-height:1.6; }
+    .s-text p + p{ margin-top:.75rem; }
+    .row-facts{ margin-top:1.25rem; padding-top:1rem; gap:.6rem; }
+  }
+
+  /* three short ticks under the scene show which kind you're on */
+  .s-ticks{ display:flex; gap:.4rem; justify-content:center; margin-top:2.25rem; }
+  .s-ticks span{ width:14px; height:2px; background:var(--muted); opacity:.45; transition:width .3s cubic-bezier(.16,.84,.44,1), background-color .2s ease, opacity .2s ease; }
+  .s-ticks span.on{ width:28px; background:var(--red); opacity:1; }
+
+  /* 4. From the journal: three related posts, as on the Journal page */
+  .journal-strip{ position:relative; padding-block:5rem 6rem; }
+  .journal-head{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:2rem; }
+  .journal-head h2{ margin:0; font-size:clamp(1.4rem, 1.15rem + 1vw, 1.9rem); font-weight:700; letter-spacing:-0.02em; color:var(--text-60); }
+  .journal-head a{ font-size:.92rem; font-weight:500; color:var(--muted); text-decoration:none; }
+  .journal-head a:hover{ color:var(--red); }
+  .posts{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(1.25rem, 2.5vw, 2.75rem); }
+  .post{ display:flex; flex-direction:column; gap:.9rem; text-decoration:none; color:inherit; }
+  .post:focus-visible{ outline:2px solid var(--red); outline-offset:4px; }
+  .post-media{ position:relative; overflow:hidden; aspect-ratio:4/5; background:var(--line); }
+  .post-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; scale:1.02; transition:scale .7s cubic-bezier(.2,.7,.2,1); }
+  .post:hover .post-media img{ scale:1.06; }
+  .post-title{ margin:0; font-size:1rem; font-weight:600; line-height:1.3; letter-spacing:-0.01em; color:var(--text-60); text-wrap:balance; transition:color .2s ease; }
+  .post:hover .post-title{ color:var(--red); }
+  .post-date{ display:block; margin-top:.3rem; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+  /* section dividers: drawn between the page margins, not edge to edge */
+  .types::before, .journal-strip::before{
+    content:''; position:absolute; top:0; height:1px; background:var(--line);
+    left:var(--wrap-pad); right:var(--wrap-pad); z-index:1;
+  }
+
+  @media (max-width:800px){
+    .info-cols{ grid-template-columns:1fr; }
+    .specs{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    /* phones: the three kinds sit behind a three-way switch. One card shows
+       at a time (photo, text, facts) and tapping a tab swaps it in */
+    .scrolly{ height:auto; padding-block:var(--sec); }
+    .scrolly-stage{ position:static; height:auto; display:block; container-type:normal; }
+    .m-tabs{ display:grid; }
+    .scrolly-inner{ width:auto; height:auto; margin-top:1.5rem; }
+    .s-photo, .s-ticks{ display:none; }
+    .s-text, .s-text.on{
+      position:static; width:auto; max-width:none; transform:none;
+      display:none; opacity:1; visibility:visible; transition:none;
+    }
+    .s-text.m-on{ display:block; animation:tabIn .35s cubic-bezier(.16,.84,.44,1); }
+    /* kept short on phones: a wide photo, the first paragraph only, and
+       two facts on a single line each (Methods is left to desktop) */
+    .s-text p{ font-size:.97rem; line-height:1.6; }
+    .s-text p + p{ display:none; }
+    .row-facts{ margin-top:1.25rem; padding-top:1rem; gap:.6rem; }
+    .row-facts div{ grid-template-columns:5.5rem minmax(0, 1fr); gap:.75rem; }
+    .row-facts div:not(:first-child):not(:last-child){ display:none; }
+    .row-facts dd{ font-size:.9rem; }
+    .m-photo{ display:block; aspect-ratio:16/10; overflow:hidden; background:var(--line); margin-bottom:1.25rem; }
+    .m-photo img, .m-photo video{ width:100%; height:100%; object-fit:cover; display:block; }
+    .m-photo.no-photo{ display:flex; }
+    .s-text h3{ margin-bottom:.6rem; font-size:1.45rem; }
+    .posts{ grid-template-columns:1fr; gap:2.5rem; }
+
+    /* phones use two spacings only: --sec on both sides of every section
+       divider (and under the hero), --para between paragraphs and between
+       the two info columns, which stack into one run of text here */
+    main{ --sec:3rem; --para:1.25rem; }
+    .info{ padding-top:var(--sec); }
+    .info-head{ padding-bottom:var(--sec); }
+    .info-cols{ padding-top:var(--sec); row-gap:var(--para); }
+    .info-cols p, .s-text p{ font-size:1rem; line-height:1.65; }
+    .info-cols p + p{ margin-top:var(--para); }
+    .specs{ margin-top:var(--sec); padding-block:var(--sec); row-gap:1.75rem; }
+    .journal-strip{ padding-block:var(--sec); }
+    .journal-head{ margin-bottom:1.5rem; }
+    .row-facts{ margin-top:1.25rem; padding-top:1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Ross + Doell home">
+      <svg viewBox="122 38 96 42" role="img" aria-hidden="true">
+        <path fill-rule="evenodd" d="M 212.31 42.16 L 205.78 47.99 L 205.78 53.48 L 178.71 53.48 L 178.71 75.14 L 198.56 75.14 L 205.78 69.69 L 205.78 75.14 L 212.31 75.14 Z M 185.32 58.95 L 205.78 58.95 L 205.78 69.69 L 185.32 69.69 Z M 126.00 53.48 L 126.00 75.14 L 132.61 75.14 L 132.61 58.95 L 146.31 58.95 L 153.52 53.48 Z M 159.44 55.66 L 159.44 62.22 L 152.02 62.22 L 152.02 66.78 L 159.44 66.78 C 159.44 66.78 159.45 72.35 159.45 72.96 L 164.80 72.96 C 164.80 72.35 164.79 66.78 164.79 66.78 L 172.23 66.78 L 172.23 62.22 L 164.79 62.22 L 164.79 55.66 Z"/>
+      </svg>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="design.html" data-label="Design">Design</a>
+      <a href="manufacturing.html" class="current" data-label="Manufacturing">Manufacturing</a>
+      <a href="journal.html" data-label="Journal">Journal</a>
+      <a href="about.html" data-label="About">About</a>
+      <a href="contact.html" data-label="Contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" hidden>
+  <button class="mobile-nav-close" id="mobile-nav-close" type="button" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <nav class="mobile-nav-links" aria-label="Primary"></nav>
+</div>
+
+<main>
+  <div class="project-hero">
+    <img src="images/sheet-metal/hero.webp" alt="Stacks of sheet steel beside a vacuum lifter, with a fibre laser cutter behind" width="3000" height="1687" style="object-position:50% 50%">
+    <div class="project-motto">
+      <h1>Flat stock, folded into form.</h1>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </div>
+
+  <!-- 2. title and info -->
+  <section class="wrap info" aria-labelledby="info-title">
+    <div class="info-head">
+      <h2 id="info-title">Sheet Metal</h2>
+      <p>Sheet metal fabrication for enclosures, brackets and chassis: laser cutting, stamping, bending and finishing, from one-off prototypes to high-volume production.</p>
+    </div>
+    <div class="info-cols">
+      <div>
+        <p>Sheet metal fabrication turns flat sheets of steel, stainless steel or aluminum into finished parts. Blanks are laser cut or stamped, then bent on a press brake, fitted with hardware and joined into enclosures, brackets, panels, frames and chassis.</p>
+        <p>Laser cutting needs no tooling, so it suits everything from a single prototype to runs of thousands, and stamping takes proven parts to high volume. It's strong, light for its stiffness and easy to finish, which is why so many electronics enclosures, kiosks and equipment housings are made this way.</p>
+      </div>
+      <div>
+        <p>Good sheet metal design keeps bends, holes and features in the right relationship, with bend radii, relief cuts and hole spacing the press brake can hold. We design for manufacturing from the start, so parts are made accurately and assembled without fuss.</p>
+        <p>Parts can be welded or riveted into assemblies, fitted with PEM nuts, studs and standoffs, and finished with powder coat, anodizing or plating before they ship, ready to drop into your product.</p>
+      </div>
+    </div>
+    <dl class="specs">
+      <div><dt>Qty</dt><dd>10–100,000+</dd></div>
+      <div><dt>Lead time</dt><dd>2–4 weeks</dd></div>
+      <div><dt>Materials</dt><dd>Steel, stainless, aluminum</dd></div>
+      <div><dt>Finishes</dt><dd>Powder coat, anodize, plate</dd></div>
+    </dl>
+  </section>
+
+  <!-- 3. kinds of prototype: one pinned scene -->
+  <section class="wrap types scrolly" id="scrolly" aria-label="Sheet metal steps" style="--steps:4">
+    <div class="scrolly-stage">
+      <div class="m-tabs" role="tablist" aria-label="Sheet metal steps">
+        <button type="button" role="tab" aria-selected="true">Cutting</button>
+        <button type="button" role="tab" aria-selected="false">Stamping</button>
+        <button type="button" role="tab" aria-selected="false">Bending</button>
+        <button type="button" role="tab" aria-selected="false">Finishing</button>
+      </div>
+      <div class="scrolly-inner" id="scrolly-inner" data-side="right">
+        <div class="s-photo" aria-hidden="true">
+          <video src="images/sheet-metal/cutting.mp4" poster="images/sheet-metal/cutting-poster.webp" muted loop playsinline preload="none" class="on"></video>
+          <video src="images/sheet-metal/stamping.mp4" poster="images/sheet-metal/stamping-poster.webp" muted loop playsinline preload="none"></video>
+          <video src="images/sheet-metal/bending.mp4" poster="images/sheet-metal/bending-poster.webp" muted loop playsinline preload="none"></video>
+          <img src="images/sheet-metal/finishing.webp" alt="">
+        </div>
+
+        <article class="s-text side-left on m-on">
+          <div class="m-photo"><video src="images/sheet-metal/cutting-mobile.mp4" poster="images/sheet-metal/cutting-mobile-poster.webp" muted loop playsinline preload="none" aria-label="A fibre laser cutting sheet metal behind a tinted safety window"></video></div>
+          <h3>Laser cutting</h3>
+          <p>Laser cutting is the first step in sheet metal fabrication: a CNC fibre laser cuts the flat pattern of each part from sheet, with clean edges and accurate holes, slots and cut-outs. It works on steel, stainless steel and aluminum up to about 6 mm thick.</p>
+          <p>Because a design change is just a new cutting file, laser cut prototypes and design revisions are quick and inexpensive. Laser cutting also produces flat panels, covers and blanks ready for bending.</p>
+          <dl class="row-facts">
+            <div><dt>Good for</dt><dd>Flat parts, blanks for bending, panels</dd></div>
+            <div><dt>Materials</dt><dd>Steel, stainless, aluminum, up to about 6 mm</dd></div>
+            <div><dt>Features</dt><dd>Holes, slots, cut-outs, etched markings</dd></div>
+            <div><dt>Lead time</dt><dd>3–7 days</dd></div>
+          </dl>
+        </article>
+
+        <article class="s-text side-right">
+          <div class="m-photo"><video src="images/sheet-metal/stamping-mobile.mp4" poster="images/sheet-metal/stamping-mobile-poster.webp" muted loop playsinline preload="none" aria-label="A mechanical stamping press with its die set and parts bin"></video></div>
+          <h3>Metal stamping</h3>
+          <p>Metal stamping presses sheet metal between a hardened punch and die to cut and form a part in a single stroke. For high-volume brackets, clips, shields and panels, a stamping press makes each part in a second or two, far faster than laser cutting and bending.</p>
+          <p>Stamping needs a custom die, so it pays off at volume. We build single-station and progressive dies with our stamping partners, and often start a part on the laser and press brake, then move it to stamping once the design and demand are proven.</p>
+          <dl class="row-facts">
+            <div><dt>Good for</dt><dd>High-volume brackets, clips, shields, panels</dd></div>
+            <div><dt>Methods</dt><dd>Single-station and progressive dies</dd></div>
+            <div><dt>Tooling</dt><dd>Custom die, typically 3–6 weeks</dd></div>
+            <div><dt>Qty</dt><dd>5,000–1,000,000+</dd></div>
+          </dl>
+        </article>
+
+        <article class="s-text side-left">
+          <div class="m-photo"><video src="images/sheet-metal/bending.mp4" poster="images/sheet-metal/bending-poster.webp" muted loop playsinline preload="none" aria-label="A press brake cell with a robot arm and a parts conveyor"></video></div>
+          <h3>Sheet metal bending and forming</h3>
+          <p>Sheet metal bending uses a CNC press brake to fold a flat blank along precise lines, forming boxes, channels, brackets and enclosures. Threaded hardware such as PEM nuts, studs and standoffs is pressed in at the same stage.</p>
+          <p>Where a single fold can't make the shape, welding, riveting and spot welding join several parts into one assembly. We check bend allowances and tolerances on the first parts before running the batch.</p>
+          <dl class="row-facts">
+            <div><dt>Good for</dt><dd>Enclosures, chassis, brackets, frames</dd></div>
+            <div><dt>Methods</dt><dd>Press brake, hardware insertion, welding, riveting</dd></div>
+            <div><dt>Hardware</dt><dd>PEM nuts, studs and standoffs</dd></div>
+            <div><dt>Lead time</dt><dd>1–2 weeks</dd></div>
+          </dl>
+        </article>
+
+        <article class="s-text side-right">
+          <div class="m-photo"><img src="images/sheet-metal/finishing-mobile.webp" alt="A black powder-coated sheet metal bracket" loading="lazy"></div>
+          <h3>Metal finishing</h3>
+          <p>Metal finishing protects sheet metal parts from corrosion and gives the product its final look. Powder coating comes in almost any colour and texture, anodizing gives aluminum a hard, coloured surface, and zinc or nickel plating protects steel.</p>
+          <p>Screen printing, pad printing and laser marking then add logos, labels, safety markings and regulatory information directly to the part, so enclosures arrive branded and ready to assemble.</p>
+          <dl class="row-facts">
+            <div><dt>Good for</dt><dd>Visible enclosures, corrosion protection, branding</dd></div>
+            <div><dt>Options</dt><dd>Powder coat, anodize, plate</dd></div>
+            <div><dt>Marking</dt><dd>Screen print, pad print, laser marking</dd></div>
+            <div><dt>Lead time</dt><dd>Adds 3–5 days</dd></div>
+          </dl>
+        </article>
+      </div>
+      <div class="s-ticks" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <!-- 4. from the journal -->
+  <section class="wrap journal-strip" aria-labelledby="journal-title">
+    <div class="journal-head">
+      <h2 id="journal-title">From the journal</h2>
+      <a href="journal.html">All posts</a>
+    </div>
+    <ol class="posts">
+      <li><a class="post" href="inside-our-sheet-metal-factory.html"><div class="post-media"><img src="images/inside-our-sheet-metal-factory/enclosures.webp" alt="" loading="lazy"></div><div><h3 class="post-title">Factory tour: Inside the metal shop</h3><time class="post-date" datetime="2026-11-30">30 Nov 2026</time></div></a></li>
+      <li><a class="post" href="how-we-vet-a-factory.html"><div class="post-media"><img src="images/how-we-vet-a-factory/moulds.webp" alt="" loading="lazy"></div><div><h3 class="post-title">How we vet a factory before the first sample</h3><time class="post-date" datetime="2026-11-29">29 Nov 2026</time></div></a></li>
+      <li><a class="post" href="design-it-here-build-it-there.html"><div class="post-media"><img src="images/shared/skyline.webp" alt="" loading="lazy"></div><div><h3 class="post-title">Design it here, build it there</h3><time class="post-date" datetime="2026-12-04">4 Dec 2026</time></div></a></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-news">
+      <form class="news-form" id="news-form" novalidate>
+        <label class="news-label" for="news-email">Sign up for our newsletter</label>
+        <input class="news-input" id="news-email" name="email" type="email" autocomplete="email" placeholder="Sign up for our newsletter" required>
+        <button class="news-submit" type="submit">Submit</button>
+      </form>
+      <p class="news-status" id="news-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="foot-meta">
+      Toronto, Ontario<br>
+      © 2001–2026 Ross + Doell Inc. — <a href="legal.html">Legal</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Kinds of prototype. While the section is pinned, the scroll position
+// picks the step: each step moves the photo to its side (right, left,
+// right), swaps in its photo and shows its text on the other side.
+//
+// On desktop the scene also moves one step per swipe. A swipe (wheel,
+// trackpad, arrow keys or a touch drag) glides to exactly the next step and
+// stops; after the last step, the next swipe glides on to the journal and
+// stops there, then normal scrolling takes over. Scrolling back up retraces
+// the steps. Phones (stacked layout) and reduced-motion visitors scroll
+// normally.
+(function(){
+  var section = document.getElementById('scrolly');
+  var inner = document.getElementById('scrolly-inner');
+  var journal = document.querySelector('.journal-strip');
+  if(!section || !inner) return;
+  var texts = inner.querySelectorAll('.s-text');
+  var shots = inner.querySelectorAll('.s-photo > *');
+  var ticks = section.querySelectorAll('.s-ticks span');
+  var sides = []; for(var k = 0; k < texts.length; k++) sides.push(k % 2 ? 'left' : 'right');
+  var N = texts.length;
+  var cur = 0;
+
+  function show(i){
+    if(i === cur) return;
+    cur = i;
+    inner.setAttribute('data-side', sides[i]);
+    texts.forEach(function(t, n){ t.classList.toggle('on', n === i); });
+    shots.forEach(function(s, n){ s.classList.toggle('on', n === i); });
+    ticks.forEach(function(t, n){ t.classList.toggle('on', n === i); });
+  }
+  var wide = window.matchMedia('(min-width:801px)');
+  function update(){
+    if(!wide.matches) return;
+    var travel = section.offsetHeight - window.innerHeight;
+    if(travel <= 0) return;
+    var p = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / travel));
+    show(Math.min(N - 1, Math.round(p * (N - 1))));
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){ if(ticking){ ticking = false; update(); } });
+    setTimeout(function(){ if(ticking){ ticking = false; update(); } }, 100);
+  }, { passive:true });
+  window.addEventListener('resize', update);
+  update();
+
+  // phones: the tabs pick which card shows
+  var tabs = section.querySelectorAll('.m-tabs button');
+  function pick(i){
+    tabs.forEach(function(t, n){ t.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
+    texts.forEach(function(t, n){ t.classList.toggle('m-on', n === i); });
+  }
+  tabs.forEach(function(t, n){ t.addEventListener('click', function(){ pick(n); }); });
+  // switching between phone and desktop layouts starts the scene fresh
+  function reset(){
+    cur = -1; pick(0);
+    if(wide.matches) update();
+  }
+  if(wide.addEventListener) wide.addEventListener('change', reset);
+
+  // ---- one step per swipe (desktop only) ----
+  var paged = window.matchMedia('(min-width:801px) and (prefers-reduced-motion:no-preference)');
+  var LOCK = 700; // ms a glide takes before the next one can start
+
+  // where each stop sits, in page scroll position
+  function stops(){
+    var top = section.getBoundingClientRect().top + window.scrollY;
+    var step = (section.offsetHeight - window.innerHeight) / (N - 1);
+    var list = [];
+    for(var i = 0; i < N; i++) list.push(Math.round(top + i * step));
+    var j = journal ? Math.round(journal.getBoundingClientRect().top + window.scrollY - 24) : null;
+    return { list:list, journal:j, top:list[0] };
+  }
+  // the scene takes over scrolling only from just above it down to the journal
+  function inZone(){
+    var s = stops(), y = window.scrollY;
+    return y >= s.top - window.innerHeight * 0.45 && y <= (s.journal || s.list[N - 1]) + 4;
+  }
+  // where a swipe in this direction should glide to, or null to scroll normally
+  function target(dir){
+    var s = stops(), y = window.scrollY, last = s.list[N - 1];
+    if(y < s.top - 2) return dir > 0 ? s.top : null;              // arriving from above
+    if(y > last + 2){                                             // past the last step
+      if(dir < 0) return last;
+      return (s.journal && y < s.journal - 2) ? s.journal : null; // on to the journal, then free
+    }
+    var i = Math.round((y - s.top) / ((last - s.top) / (N - 1) || 1));
+    if(dir > 0) return i < N - 1 ? s.list[i + 1] : s.journal;
+    return i > 0 ? s.list[i - 1] : null;                          // above the first step: free
+  }
+
+  var lockedUntil = 0, pending = 0, pendingTimer = null;
+  function glide(dir){
+    var t = target(dir);
+    if(t === null || t === undefined) return false;
+    lockedUntil = Date.now() + LOCK;
+    window.scrollTo({ top:t, behavior:'smooth' });
+    return true;
+  }
+  function request(dir){
+    var wait = lockedUntil - Date.now();
+    if(wait <= 0){ pending = 0; glide(dir); return; }
+    pending = dir;
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(function(){ var d = pending; pending = 0; if(d) glide(d); }, wait);
+  }
+
+  // wheel and trackpad: one swipe = one step. Momentum after a swipe is
+  // ignored, but a new swipe is caught even mid-coast (a pause, a speed-up,
+  // or a change of direction).
+  var lastWheel = 0, wheelSum = 0;
+  var coasting = false, coastDir = 0, stepAt = 0, peak = 0, decaying = false, hist = [];
+  function avg(a){ var t = 0; for(var k = 0; k < a.length; k++) t += a[k]; return a.length ? t / a.length : 0; }
+  window.addEventListener('wheel', function(e){
+    if(!paged.matches || !e.deltaY) return;
+    var now = Date.now(), gap = now - lastWheel; lastWheel = now;
+    var a = Math.abs(e.deltaY), sign = e.deltaY > 0 ? 1 : -1;
+    if(!inZone()){ coasting = false; return; }
+    if(coasting){
+      var fresh = false;
+      if(gap > 120) fresh = true;
+      else {
+        hist.push(a); if(hist.length > 10) hist.shift();
+        if(!decaying){ peak = Math.max(peak, a); if(a < peak * 0.7) decaying = true; }
+        else if(now - stepAt > 250 && hist.length >= 6){
+          var recent = avg(hist.slice(-3)), before = avg(hist.slice(-8, -3));
+          if(recent > before * 1.5 && recent > 6) fresh = true;
+        }
+        if(sign !== coastDir && a > 6 && now - stepAt > 200) fresh = true;
+      }
+      if(!fresh){ e.preventDefault(); return; }
+      coasting = false; wheelSum = 0;
+    } else if(gap > 120){ wheelSum = 0; }
+    // a swipe the scene doesn't handle (up past the first step, down past
+    // the journal) scrolls the page as normal
+    if(target(sign) === null || target(sign) === undefined){ wheelSum = 0; return; }
+    e.preventDefault();
+    wheelSum += e.deltaY;
+    if(Math.abs(wheelSum) > 30){
+      var dir = wheelSum > 0 ? 1 : -1;
+      wheelSum = 0;
+      coasting = true; coastDir = dir; stepAt = now; peak = a; decaying = false; hist = [a];
+      request(dir);
+    }
+  }, { passive:false });
+
+  window.addEventListener('keydown', function(e){
+    if(!paged.matches || !inZone()) return;
+    var t = e.target;
+    if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    var k = e.key, dir = 0;
+    if(k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) dir = 1;
+    else if(k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) dir = -1;
+    if(!dir || target(dir) === null || target(dir) === undefined) return;
+    e.preventDefault();
+    request(dir);
+  });
+
+  var touchY = null;
+  window.addEventListener('touchstart', function(e){
+    touchY = (paged.matches && e.touches.length === 1 && inZone()) ? e.touches[0].clientY : null;
+  }, { passive:true });
+  window.addEventListener('touchmove', function(e){
+    if(touchY === null) return;
+    var dir = touchY - e.touches[0].clientY > 0 ? 1 : -1;
+    if(target(dir) !== null && target(dir) !== undefined) e.preventDefault();
+  }, { passive:false });
+  window.addEventListener('touchend', function(e){
+    if(touchY === null) return;
+    var dy = touchY - e.changedTouches[0].clientY; touchY = null;
+    if(Math.abs(dy) > 40) request(dy > 0 ? 1 : -1);
+  });
+})();
+</script>
+<script>
+// video clips: only the clip you can actually see downloads and plays. On
+// desktop that's the photo for the current step of the pinned scene; on
+// phones it's the clip in the open tab. Everything else stays paused on its
+// poster frame. A clip can set its own speed with data-rate.
+(function(){
+  var vids = Array.prototype.slice.call(document.querySelectorAll('video'));
+  if(!vids.length) return;
+  vids.forEach(function(v){
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+    var r = parseFloat(v.dataset.rate) || 1;
+    v.defaultPlaybackRate = r;
+    v.addEventListener('loadedmetadata', function(){ v.playbackRate = r; });
+  });
+  function seen(v){
+    if(!v.offsetParent) return false;                       // hidden layout or closed tab
+    var stack = v.closest('.s-photo');
+    if(stack && !v.classList.contains('on')) return false;  // another step's photo
+    var b = v.getBoundingClientRect();
+    return b.bottom > 0 && b.top < window.innerHeight && b.width > 0;
+  }
+  function sync(){
+    vids.forEach(function(v){
+      if(seen(v)){
+        if(v.paused){ v.playbackRate = parseFloat(v.dataset.rate) || 1; var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+      } else if(!v.paused) v.pause();
+    });
+  }
+  var queued = false;
+  function soon(){ if(queued) return; queued = true; requestAnimationFrame(function(){ queued = false; sync(); }); }
+  window.addEventListener('scroll', soon, { passive:true });
+  window.addEventListener('resize', soon);
+  var scene = document.getElementById('scrolly');
+  if(scene && 'MutationObserver' in window)
+    new MutationObserver(soon).observe(scene, { subtree:true, attributes:true, attributeFilter:['class'] });
+  sync();
+})();
+</script>
+<script src="header-scroll.js"></script>
+<script src="mobile-menu.js"></script>
+<script src="newsletter.js"></script>
+</body>
+</html>
