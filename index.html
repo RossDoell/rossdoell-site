@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E73F35" media="(max-width: 900px)">
 <meta name="theme-color" content="#4c4e52">
 <title>Ross + Doell</title>
 <meta name="description" content="Product design and manufacturing, from one studio.">
@@ -46,6 +47,16 @@
   nav.links a:hover{ color:var(--red); }
   .menu-toggle span{ background:#fff; }
   .menu-toggle:hover span{ background:var(--red); }
+
+  /* phones and tablets: a solid orange header with the logo and menu in
+     white. Safari paints the strip behind the status bar in the page's
+     background colour, so that's orange too and the two read as one bar. */
+  @media (max-width:900px){
+    html, body{ background:var(--red); }
+    header{ background:var(--red); }
+    .brand path{ fill:#fff; }
+    .menu-toggle span, .menu-toggle:hover span{ background:#fff; }
+  }
 
   .hero-pin{
     /* oversized on purpose: the photo starts well above the top of the
