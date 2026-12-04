@@ -42,12 +42,19 @@
   .menu-toggle:hover span{ background:var(--red); }
 
   .hero-pin{
-    /* runs the full screen height, behind the phone browser's bars too
-       (100lvh), rather than stopping where the toolbar starts */
-    position:fixed; left:0; right:0; top:0; z-index:1; overflow:hidden;
-    height:100vh; height:100lvh;
+    /* oversized on purpose: the photo starts well above the top of the
+       screen and runs well past the bottom (more there, for Safari's
+       floating toolbar), so whatever a phone browser shows behind its bars
+       is still photo */
+    --bleed-top:0px; --bleed-bottom:0px;
+    position:fixed; left:0; right:0; z-index:1; overflow:hidden;
+    top:calc(-1 * (var(--bleed-top) + env(safe-area-inset-top, 0px)));
+    height:calc(100vh + var(--bleed-top) + var(--bleed-bottom) + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
+    height:calc(100lvh + var(--bleed-top) + var(--bleed-bottom) + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
     background:#404247;
   }
+  /* phones and tablets only: desktop browsers have no bars to hide behind */
+  @media (pointer:coarse){ .hero-pin{ --bleed-top:12vh; --bleed-bottom:20vh; } }
   /* sized and positioned by the script below so the lake's waterline sits
      mid-screen whenever the window's shape allows it, and the CN Tower stays
      about 31% across at any width */
@@ -237,13 +244,18 @@
   function frame(){
     var W = box.clientWidth, H = box.clientHeight;
     if(!W || !H) return;
-    var s = Math.max(W / IW, H / IH);
+    // on touch screens the box is taller than the screen, which zooms the
+    // photo in by itself; a touch more lets the waterline ride up nearer the
+    // middle while the CN Tower's tip stays in view
+    var zoom = window.matchMedia && matchMedia('(pointer:coarse)').matches ? 1.06 : 1;
+    var s = Math.max(W / IW, H / IH) * zoom;
     var w = IW * s, h = IH * s;
     var x = Math.min(0, Math.max(W - w, W * 0.31 - TOWER_X * w));
-    // centre the waterline in the part of the screen that's actually
-    // visible (the photo itself runs on behind the phone's toolbar)
-    var visH = Math.min(H, window.innerHeight || H);
-    var y = Math.min(0, Math.max(H - h, visH * 0.5 - WATER_Y * h));
+    // the box starts above the screen, so centre the waterline in the part
+    // that's actually visible, measured in the box's own coordinates
+    var boxTop = box.getBoundingClientRect().top;      // negative
+    var visH = window.innerHeight || H;
+    var y = Math.min(0, Math.max(H - h, -boxTop + visH * 0.5 - WATER_Y * h));
     img.style.objectFit = 'fill';
     img.style.width = w + 'px'; img.style.height = h + 'px';
     img.style.left = x + 'px'; img.style.top = y + 'px';
