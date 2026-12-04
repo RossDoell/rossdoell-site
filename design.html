@@ -60,6 +60,10 @@
     font-size:.78rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
     color:var(--muted);
   }
+  /* the title never runs under the counter (JS sets --title-max) */
+  .carousel-title{ max-width:var(--title-max, none); overflow:hidden; text-overflow:ellipsis; }
+  /* phones show the project name only */
+  @media (max-width:699px){ .carousel-company{ display:none; } }
   .carousel-title.show{ animation:titleIn .6s cubic-bezier(.16,.84,.44,1) forwards; }
   @keyframes titleIn{
     from{ opacity:0; transform:translate(var(--tx, 0px), 14px); }
@@ -292,17 +296,28 @@
     viewport.scrollLeft += (cardRect.left + cardRect.width / 2) - (vpRect.left + vpRect.width / 2);
   }
 
-  function positionTitle(){
-    var cardRect = cards[activeIndex].getBoundingClientRect();
+  // The resting tile is always centred in the viewport, so the label's
+  // place comes from the layout alone. (Measuring the tile itself caught it
+  // mid-scroll on phones and left the title stranded off to one side.)
+  function restingEdges(){
+    var vpRect = viewport.getBoundingClientRect();
     var sectionRect = section.getBoundingClientRect();
-    titleEl.style.setProperty('--tx', (cardRect.left - sectionRect.left) + 'px');
+    var tileW = cards[0].offsetWidth;
+    var left = vpRect.left - sectionRect.left + (viewport.clientWidth - tileW) / 2;
+    return { left: left, right: left + tileW, width: tileW };
+  }
+
+  function positionTitle(){
+    var e = restingEdges();
+    titleEl.style.setProperty('--tx', e.left + 'px');
+    var gap = 16, idxW = indexEl.getBoundingClientRect().width;
+    titleEl.style.setProperty('--title-max', Math.max(0, e.width - idxW - gap) + 'px');
   }
 
   function positionIndex(){
-    var cardRect = cards[activeIndex].getBoundingClientRect();
-    var sectionRect = section.getBoundingClientRect();
+    var e = restingEdges();
     var w = indexEl.getBoundingClientRect().width;
-    indexEl.style.setProperty('--ix', (cardRect.right - sectionRect.left - w) + 'px');
+    indexEl.style.setProperty('--ix', (e.right - w) + 'px');
   }
 
   function setTitle(t){
@@ -344,21 +359,33 @@
       if(d < closestDist){ closestDist = d; closestIndex = i; }
     });
 
-    // silently rewrap into the middle copy so there are tiles on both sides
-    if(closestIndex < N){
-      viewport.scrollLeft += setWidth;
-      closestIndex += N;
-    } else if(closestIndex >= 2 * N){
-      viewport.scrollLeft -= setWidth;
-      closestIndex -= N;
-    }
-
     activeIndex = closestIndex;
     cards.forEach(function(c, i){ c.classList.toggle('active', i === activeIndex); });
 
     clearTimeout(settleTimer);
-    settleTimer = setTimeout(refreshLabel, reduced ? 0 : 110);
+    settleTimer = setTimeout(settle, reduced ? 0 : 140);
   }
+
+  // Once scrolling has stopped (and no finger is on the screen), silently
+  // jump back into the middle copy so there are always tiles on both sides.
+  // Doing this mid-swipe fights iOS momentum scrolling and makes it jump.
+  var touching = false;
+  function settle(){
+    if(touching || isDown) return;
+    if(activeIndex < N || activeIndex >= 2 * N){
+      var shift = activeIndex < N ? N : -N;
+      viewport.style.scrollSnapType = 'none';
+      viewport.scrollLeft += shift > 0 ? setWidth : -setWidth;
+      activeIndex += shift;
+      cards.forEach(function(c, i){ c.classList.toggle('active', i === activeIndex); });
+      viewport.offsetWidth; viewport.style.scrollSnapType = '';
+    }
+    refreshLabel();
+  }
+  viewport.addEventListener('touchstart', function(){ touching = true; }, { passive: true });
+  function touchDone(){ touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settle, reduced ? 0 : 140); }
+  viewport.addEventListener('touchend', touchDone, { passive: true });
+  viewport.addEventListener('touchcancel', touchDone, { passive: true });
 
   function goTo(index){
     index = Math.max(0, Math.min(cards.length - 1, index));
