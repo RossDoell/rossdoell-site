@@ -29,7 +29,13 @@
      to the viewport so there's nothing to scroll to. The header is
      transparent here, floating the logo and menu over the photo, which runs
      full-bleed to the top of the screen. */
-  html, body{ height:100%; overflow:hidden; }
+  html{ height:100%; overflow:hidden; }
+  body{ height:100%; }
+  /* Nothing here is position:fixed. Since iOS 26, Safari only draws a page
+     behind its status bar and floating toolbar when that content is part of
+     the page; fixed elements are cut off at the bars and the gap is filled
+     with a flat tint. The page doesn't scroll, so absolute looks the same. */
+  header{ position:absolute; }
   /* phones: whatever shows behind Safari's status bar and floating toolbar
      takes the photo's shaded sky tone instead of a grey band */
   html, body{ background:#404247; }
@@ -47,7 +53,7 @@
        floating toolbar), so whatever a phone browser shows behind its bars
        is still photo */
     --bleed-top:0px; --bleed-bottom:0px;
-    position:fixed; left:0; right:0; z-index:1; overflow:hidden;
+    position:absolute; left:0; right:0; z-index:1; overflow:hidden;
     top:calc(-1 * (var(--bleed-top) + env(safe-area-inset-top, 0px)));
     height:calc(100vh + var(--bleed-top) + var(--bleed-bottom) + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
     height:calc(100lvh + var(--bleed-top) + var(--bleed-bottom) + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
