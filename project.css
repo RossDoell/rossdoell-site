@@ -9,7 +9,7 @@
 .project-intro-inner{ max-width:60ch; margin-inline:auto; }
 .project-intro h2{
   font-size:var(--h2); font-weight:600; letter-spacing:-0.015em;
-  color:var(--ink); margin-bottom:1.25rem;
+  color:var(--heading); margin-bottom:1.25rem;
 }
 .project-intro p{ font-size:1.1rem; line-height:1.75; color:var(--muted); }
 .project-intro p + p{ margin-top:1.25rem; }

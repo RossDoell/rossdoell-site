@@ -120,14 +120,14 @@
   /* processes still waiting on a hero photo */
   .project-hero.no-photo{ background:var(--line); display:flex; align-items:center; justify-content:center; }
   .project-hero.no-photo::after{ display:none; }
-  .project-hero.no-photo .project-motto h1{ color:var(--ink); }
+  .project-hero.no-photo .project-motto h1{ color:var(--heading); }
   .project-hero.no-photo .scroll-cue{ color:var(--muted); }
 
   /* 2. Title and info: the process name, a one-line summary, then two
      columns of reading text and the key figures along the bottom */
   .info{ padding-block:clamp(4.5rem, 3rem + 4vw, 7.5rem) 0; }
   .info-head{ padding-bottom:3rem; border-bottom:1px solid var(--line); }
-  .info-head h2{ margin:0; font-size:var(--h2); font-weight:600; letter-spacing:-0.015em; line-height:1.1; color:var(--ink); }
+  .info-head h2{ margin:0; font-size:var(--h2); font-weight:600; letter-spacing:-0.015em; line-height:1.1; color:var(--heading); }
   /* the second t sits a hair further from the y so they don't touch, as on V2's Manufacturing headings */
   .kern-t{ letter-spacing:.015em; }
   .info-head p{ margin-top:1.4rem; font-size:1.2rem; line-height:1.5; color:var(--muted); max-width:52ch; }
@@ -220,7 +220,7 @@
   /* 4. From the journal: three related posts, as on the Journal page */
   .journal-strip{ position:relative; padding-block:5rem 6rem; }
   .journal-head{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:2rem; }
-  .journal-head h2{ margin:0; font-size:var(--h2); font-weight:600; letter-spacing:-0.015em; color:var(--ink); }
+  .journal-head h2{ margin:0; font-size:var(--h2); font-weight:600; letter-spacing:-0.015em; color:var(--heading); }
   .journal-head a{ font-size:.92rem; font-weight:500; color:var(--muted); text-decoration:none; }
   .journal-head a:hover{ color:var(--red); }
   .posts{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(1.25rem, 2.5vw, 2.75rem); }
@@ -229,7 +229,7 @@
   .post-media{ position:relative; overflow:hidden; aspect-ratio:4/5; background:var(--line); }
   .post-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; scale:1.02; transition:scale .7s cubic-bezier(.2,.7,.2,1); }
   .post:hover .post-media img{ scale:1.06; }
-  .post-title{ margin:0; font-size:1rem; font-weight:600; line-height:1.3; letter-spacing:-0.01em; color:var(--ink); text-wrap:balance; transition:color .2s ease; }
+  .post-title{ margin:0; font-size:1rem; font-weight:600; line-height:1.3; letter-spacing:-0.01em; color:var(--heading); text-wrap:balance; transition:color .2s ease; }
   .post:hover .post-title{ color:var(--red); }
   .post-date{ display:block; margin-top:.3rem; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; }
 

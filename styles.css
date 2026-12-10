@@ -5,9 +5,12 @@
   --red:#E73F35;
   --red-deep:#C22E26;
   --muted:#6B6A6D;
-  /* Two text colours: headings in --ink, body and secondary text in
-     --muted. Two heading sizes: --h1 for the headline of every page,
-     --h2 for section headings. Heroes over photos keep their own size. */
+  /* Headings in --heading (a solid grey, the same shade as 60% black on
+     white, so touching letters like "rt" never show a darker overlap);
+     body and secondary text in --muted. Two heading sizes: --h1 for the
+     headline of every page, --h2 for section headings. Heroes over
+     photos keep their own size. */
+  --heading:#666;
   --h1:clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
   --h2:clamp(1.5rem, 1.2rem + 1vw, 2rem);
 
@@ -27,6 +30,7 @@
     --paper:#141314;
     --line:rgba(242,241,241,.12);
     --muted:#9C9A9D;
+    --heading:#F2F1F1;
     --red-deep:#FF5B4E;
     --hamburger:#fff;
     color-scheme: dark;
@@ -37,6 +41,7 @@
   --paper:#141314;
   --line:rgba(242,241,241,.12);
   --muted:#9C9A9D;
+  --heading:#F2F1F1;
   --red-deep:#FF5B4E;
   --hamburger:#fff;
   color-scheme: dark;
