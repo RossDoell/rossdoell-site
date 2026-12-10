@@ -37,9 +37,9 @@
     padding-block:calc(120px + .5rem) 2.5rem;
   }
   .contact-main h1{
-    font-size:clamp(2rem, 1.5rem + 3.2vw, 5.5rem);
+    font-size:var(--h1);
     font-weight:600; letter-spacing:-0.02em; line-height:1.03;
-    white-space:nowrap; color:var(--text-60);
+    text-wrap:balance; color:var(--ink);
     display:inline-block; opacity:0; transform-origin:center bottom;
     animation:impactLand .7s cubic-bezier(.2,.8,.3,1) forwards;
   }
@@ -55,8 +55,6 @@
   .contact-grid{ margin-top:2rem; width:100%; max-width:36rem; text-align:left; }
   .form-submit{ display:block; margin-inline:auto; }
   .form-status{ text-align:center; }
-  /* on phones let the heading wrap rather than run edge to edge */
-  @media (max-width:480px){ .contact-main h1{ white-space:normal; text-wrap:balance; } }
 
   .field{ display:flex; flex-direction:column; gap:.4rem; margin-bottom:1.75rem; }
   .field label{ font-size:.85rem; color:var(--muted); }

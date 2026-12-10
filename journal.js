@@ -100,8 +100,9 @@
     if(n < 1){ list.hidden = false; host.hidden = true; return; }
     host.style.setProperty('--cols', n);
     for(var c = 0; c < n; c++){
-      // neighbours run opposite ways and start part-way so the rows never line up
-      column(posts.filter(function(_, i){ return i % n === c; }).join(''), c % 2 ? -1 : 1, c * 230);
+      // neighbours run opposite ways and start a little staggered, so the
+      // first row still reads newest first, left to right
+      column(posts.filter(function(_, i){ return i % n === c; }).join(''), c % 2 ? -1 : 1, c * 80);
     }
     list.hidden = true; host.hidden = false;
   }

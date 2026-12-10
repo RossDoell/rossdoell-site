@@ -48,9 +48,9 @@ Clients work with Ross + Doell in four ways:
 
 - [Design it here, build it there](https://rossdoell.com/design-it-here-build-it-there.html): Why a Toronto product design studio now manages manufacturing too, and how the two halves of Ross + Doell work together.
 - [From resin print to steel tool](https://rossdoell.com/from-resin-print-to-steel-tool.html): How Amber, the clear enclosure for Home Assistant Yellow, went from a stack of resin prototypes to an injection-moulded polycarbonate part.
-- [Factory tour: Inside the wiring shop](https://rossdoell.com/inside-our-wire-harness-factory.html): A walk through the factory that draws our custom wire and builds our harnesses: stranding, extrusion, marking, crimping, assembly, over-moulding and testing.
+- [Factory tour: Inside the wiring shop](https://rossdoell.com/factory-tour-wiring-shop.html): A walk through the factory that draws our custom wire and builds our harnesses: stranding, extrusion, marking, crimping, assembly, over-moulding and testing.
 - [Draft angles, explained in five minutes](https://rossdoell.com/draft-angles-explained.html): What draft is, why every moulded part needs it, and how much to add, with the rules of thumb we use on every injection-moulded design.
-- [Factory tour: Inside the metal shop](https://rossdoell.com/inside-our-sheet-metal-factory.html): A walk through the factory that cuts, bends, stamps, machines and finishes our metal parts, from flat stock to powder-coated enclosures.
+- [Factory tour: Inside the metal shop](https://rossdoell.com/factory-tour-metal-shop.html): A walk through the factory that cuts, bends, stamps, machines and finishes our metal parts, from flat stock to powder-coated enclosures.
 - [How we vet a factory before the first sample](https://rossdoell.com/how-we-vet-a-factory.html): The checks a new factory goes through before we trust it with a client's part: documents, relationships, a paid sample and how it communicates.
 
 ## Optional

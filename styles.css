@@ -5,7 +5,11 @@
   --red:#E73F35;
   --red-deep:#C22E26;
   --muted:#6B6A6D;
-  --text-60:rgba(0,0,0,.6);
+  /* Two text colours: headings in --ink, body and secondary text in
+     --muted. Two heading sizes: --h1 for the headline of every page,
+     --h2 for section headings. Heroes over photos keep their own size. */
+  --h1:clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+  --h2:clamp(1.5rem, 1.2rem + 1vw, 2rem);
 
   --font:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
   --max:1800px;
@@ -24,7 +28,6 @@
     --line:rgba(242,241,241,.12);
     --muted:#9C9A9D;
     --red-deep:#FF5B4E;
-    --text-60:rgba(242,241,241,1);
     --hamburger:#fff;
     color-scheme: dark;
   }
@@ -35,7 +38,6 @@
   --line:rgba(242,241,241,.12);
   --muted:#9C9A9D;
   --red-deep:#FF5B4E;
-  --text-60:rgba(242,241,241,1);
   --hamburger:#fff;
   color-scheme: dark;
 }
@@ -76,7 +78,7 @@ header.header-hidden{ transform:translateY(-100%); }
 nav.links{ display:flex; align-items:center; gap:1.125rem; }
 nav.links a{
   text-decoration:none; font-size:.95rem; font-weight:500;
-  color:var(--text-60); letter-spacing:.01em;
+  color:var(--muted); letter-spacing:.01em;
   padding-bottom:.3rem;
   border-bottom:1px solid transparent;
   transition:color .2s ease, border-color .2s ease;
@@ -171,10 +173,11 @@ footer{ background:var(--red); padding-block:2.5rem; color:#fff; flex:0 0 auto; 
   .news-status{ position:static; }
 }
 
-/* buttons: the same family as the Featured / All work switch on the Design
-   page. A square block in light warm grey with the switch's soft shadow
-   and company-orange bold text. Used by every single button on the site
-   (View all work, Send, Get a quote). */
+/* buttons: two kinds, both square blocks in bold type.
+   .btn (and the contact form's .form-submit) is the main action on a page:
+   solid company orange with white text (Get a quote, Send, Get in touch).
+   .btn-secondary is the quieter way onward (View all work): light warm grey
+   with dark text and the soft shadow of the Featured / All work switch. */
 :root{
   --btn-bg:#ECEAE9; --btn-bg-hover:#E3E0DF; --btn-shadow:0 8px 24px rgba(35,31,32,.1);
 }
@@ -182,16 +185,19 @@ footer{ background:var(--red); padding-block:2.5rem; color:#fff; flex:0 0 auto; 
   :root:not([data-theme="light"]){ --btn-bg:#F2F1F1; --btn-bg-hover:#E7E4E3; --btn-shadow:0 8px 24px rgba(0,0,0,.4); }
 }
 :root[data-theme="dark"]{ --btn-bg:#F2F1F1; --btn-bg-hover:#E7E4E3; --btn-shadow:0 8px 24px rgba(0,0,0,.4); }
-.btn, .btn-primary, .form-submit{
+.btn, .btn-secondary, .form-submit{
   position:relative; display:inline-block;
-  background:var(--btn-bg); color:var(--red); box-shadow:var(--btn-shadow);
   border:0; border-radius:0; text-decoration:none; text-align:center; white-space:nowrap;
   font:inherit; font-size:.92rem; font-weight:700; letter-spacing:.01em; line-height:1.5;
   padding:.85rem 1.6rem .95rem; cursor:pointer;
   transition:background-color .2s ease;
 }
-.btn:hover, .btn-primary:hover, .form-submit:hover{ background:var(--btn-bg-hover); }
-.btn:focus-visible, .btn-primary:focus-visible, .form-submit:focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
+.btn, .form-submit{ background:var(--red); color:#fff; }
+.btn:hover, .form-submit:hover{ background:#C22E26; }
+/* fixed dark text: the grey block stays light in dark mode too */
+.btn-secondary{ background:var(--btn-bg); color:#231F20; box-shadow:var(--btn-shadow); }
+.btn-secondary:hover{ background:var(--btn-bg-hover); }
+.btn:focus-visible, .btn-secondary:focus-visible, .form-submit:focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
 .btn:disabled, .form-submit:disabled{ opacity:.55; cursor:default; }
 
 @media (prefers-reduced-motion: reduce){

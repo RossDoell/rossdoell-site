@@ -24,20 +24,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
 <link rel="stylesheet" href="styles.css">
 <style>
-  :root{ --text-80:rgba(0,0,0,.8); }
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){ --text-80:var(--ink); }
-  }
-  :root[data-theme="dark"]{ --text-80:var(--ink); }
-
   .page-head{ padding-block:3.5rem 2.5rem; }
-  .page-head h1{ font-size:clamp(2rem, 1.6rem + 2vw, 3rem); font-weight:600; letter-spacing:-0.01em; color:var(--text-60); }
+  .page-head h1{ font-size:var(--h1); font-weight:600; letter-spacing:-0.02em; line-height:1.02; color:var(--ink); }
   .legal-body{ padding-block:0 5rem; }
   .legal-section{ max-width:70ch; }
   .legal-section + .legal-section{ margin-top:3rem; padding-top:3rem; border-top:1px solid var(--line); }
-  .legal-section h2{ font-size:1.5rem; font-weight:600; letter-spacing:-0.01em; scroll-margin-top:140px; color:var(--text-60); }
-  .legal-section h3{ margin-top:2rem; font-size:1.05rem; font-weight:600; letter-spacing:-0.005em; color:var(--text-60); }
-  .legal-section strong{ color:var(--text-60); font-weight:600; }
+  .legal-section h2{ font-size:var(--h2); font-weight:600; letter-spacing:-0.015em; scroll-margin-top:140px; color:var(--ink); }
+  .legal-section h3{ margin-top:2rem; font-size:1.05rem; font-weight:600; letter-spacing:-0.005em; color:var(--ink); }
+  .legal-section strong{ color:var(--ink); font-weight:600; }
   .legal-section p{ margin-top:.75rem; color:var(--muted); font-size:1.05rem; line-height:1.7; }
   .legal-section > p{ margin-top:1rem; }
 </style>
@@ -137,7 +131,7 @@
       <p>We may update this policy from time to time; the "last updated" date above will reflect the most recent revision.</p>
     </div>
 
-    <p style="margin-top:2.5rem; color:var(--text-80);">Questions about either of these can be directed to <a href="mailto:info@rossdoell.com">info@rossdoell.com</a>.</p>
+    <p style="margin-top:2.5rem; color:var(--muted);">Questions about either of these can be directed to <a href="mailto:info@rossdoell.com">info@rossdoell.com</a>.</p>
   </div>
 </main>
 

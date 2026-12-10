@@ -5,11 +5,11 @@
 .scroll-cue svg{ width:22px; height:22px; display:block; }
 @keyframes scrollCueBob{ 0%,100%{ transform:translate(-50%,0); } 50%{ transform:translate(-50%,8px); } }
 @media (prefers-reduced-motion: reduce){ .scroll-cue{ animation:none; } }
-.project-intro{ border-top:1px solid var(--line); padding-block:5rem; text-align:center; }
+.project-intro{ border-top:1px solid var(--line); padding-block:5rem; }
 .project-intro-inner{ max-width:60ch; margin-inline:auto; }
 .project-intro h2{
-  font-size:clamp(1.4rem, 1.15rem + 1vw, 1.75rem); font-weight:600; letter-spacing:-0.01em;
-  color:var(--text-60); margin-bottom:1.25rem;
+  font-size:var(--h2); font-weight:600; letter-spacing:-0.015em;
+  color:var(--ink); margin-bottom:1.25rem;
 }
 .project-intro p{ font-size:1.1rem; line-height:1.75; color:var(--muted); }
 .project-intro p + p{ margin-top:1.25rem; }
@@ -26,7 +26,7 @@
   content:''; position:absolute; top:0; height:1px; background:var(--line);
   left:var(--wrap-pad); right:var(--wrap-pad);
 }
-/* .btn-primary is styled in styles.css with the site-wide buttons */
+/* .btn-secondary is styled in styles.css with the site-wide buttons */
 
 /* default photo frames: wide shots are 16:9 and photos fill their frame;
    pages with transparent renders override these to sit them on a backdrop */

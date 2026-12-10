@@ -31,12 +31,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
 <link rel="stylesheet" href="styles.css">
 <style>
-  :root{ --text-80:rgba(0,0,0,.6); }
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){ --text-80:rgba(242,241,241,1); }
-  }
-  :root[data-theme="dark"]{ --text-80:rgba(242,241,241,1); }
-
   .gallery{ padding-block:2rem 3.125rem; }
   .gallery-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:3rem 2.5rem; }
   @media (max-width:700px){ .gallery-grid{ grid-template-columns:1fr; gap:2.5rem; } }
@@ -61,8 +55,8 @@
 
 
   .tile-caption{ padding:1.5rem 0 0; }
-  .tile-caption .name{ font-weight:600; font-size:1.15rem; line-height:.85; letter-spacing:-0.01em; color:var(--text-80); }
-  .tile-caption .company{ margin-top:0; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--text-80); }
+  .tile-caption .name{ font-weight:600; font-size:1.15rem; line-height:.85; letter-spacing:-0.01em; color:var(--ink); }
+  .tile-caption .company{ margin-top:0; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 
   /* Featured / All work switcher: the "pale ink" bar. A square block in a
      light warm grey with dark text, so it sits quietly on the white page.
